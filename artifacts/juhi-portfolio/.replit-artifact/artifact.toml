@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Juhi Dwivedi — Portfolio"
+description = "A playful, accessible personal portfolio for Juhi Dwivedi, showcasing her software engineering work, research, leadership, skills, and community interests with theme and language controls."
+version = "1.0.0"
+id = "artifacts/juhi-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22544
+
+[services.development]
+run = "pnpm --filter @workspace/juhi-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/juhi-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/juhi-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22544"
+BASE_PATH = "/"
