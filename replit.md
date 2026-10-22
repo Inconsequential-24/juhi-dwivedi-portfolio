@@ -4,12 +4,16 @@ A playful, accessible personal portfolio for Juhi Dwivedi, built around her real
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Install dependencies with `CI=true pnpm install --frozen-lockfile` (the `CI` flag allows pnpm to replace imported `node_modules` without an interactive prompt).
+- Start the existing Replit workflow **artifacts/juhi-portfolio: web** to open the portfolio at `/` in Preview. It runs `pnpm --filter @workspace/juhi-portfolio run dev` and supplies the required `PORT` and `BASE_PATH` automatically.
+- The portfolio is frontend-only and needs no secrets, database, or supporting API server.
+- `pnpm --filter @workspace/juhi-portfolio run typecheck` — check the portfolio's TypeScript.
+- Optional supporting API: start **artifacts/api-server: API Server** to supply its configured port automatically. It is not needed by the portfolio.
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Optional database tooling requires `DATABASE_URL` — a Postgres connection string. It is not needed to run the portfolio.
 
 ## Stack
 
