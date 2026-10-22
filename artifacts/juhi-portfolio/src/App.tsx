@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import {
   ArrowUpRight,
   BookOpen,
-  Check,
-  Copy,
   ExternalLink,
   HeartHandshake,
   Mail,
@@ -309,7 +307,7 @@ function Work() {
 function Volunteering() {
   return (
     <section className="page" data-testid="page-volunteering">
-      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me? Books! And cleverness! There are more important things — friendship and bravery.” — Hermione Granger." />
+      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me? Books and cleverness. There are more important things — friendship and bravery.” — Hermione Granger." />
       <dl className="notebook-list">
         <div className="notebook-row" data-testid="cause-0"><dt>IEEE</dt><dd><strong>Women in Engineering</strong>Led the WIE branch for women in STEM. {portfolioLinks.volunteering.ieee.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>IEEE Chair</strong>Organised drives for under-privileged children.</dd></div>
         <div className="notebook-row" data-testid="cause-1"><dt>Mentorship</dt><dd><strong>Smart India Hackathon 2024</strong>Mentored a team that reached the Grand Finale. {portfolioLinks.volunteering.mentorship.smartIndia.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Unstop</strong>Top mentor for 180+ mentees on DSA, internships, and projects. {portfolioLinks.volunteering.mentorship.unstop.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Peer mentor</strong>200+ juniors on careers, skills, and projects.</dd></div>
@@ -417,8 +415,6 @@ function EmptyPage() {
 function Contact() {
   const [status, setStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const personalEmail = portfolioLinks.contact[0].href.slice('mailto:'.length);
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -446,35 +442,14 @@ function Contact() {
       setSubmitting(false);
     }
   };
-  const copyEmail = async () => {
-    await navigator.clipboard?.writeText(personalEmail);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
   return (
     <section className="page" data-testid="page-contact">
-      <PageIntro eyebrow="06 / contact" title="Let’s make a small beginning." description="No owl required: leave a note, and it’ll make its way to my inbox." />
+      <PageIntro eyebrow="06 / contact" title="Let’s make a small beginning." description="No owl required: one thoughtful note can find its way to my inbox." />
       <div className="contact-grid">
         <div className="contact-copy">
           <Mail size={28} color="var(--accent)" aria-hidden="true" />
           <h2>Good questions welcome.</h2>
           <p>Send a note, a question, or a spellbinding idea. I’ll read it in my inbox.</p>
-          {portfolioLinks.contact.map((link) => (
-            <a
-              key={link.href}
-              className="direct-email"
-              href={link.href}
-              data-testid={link.testId}
-            >
-              {link.href.slice('mailto:'.length)}
-            </a>
-          ))}
-          <div className="actions" style={{ marginTop: 14 }}>
-            <button type="button" className="button secondary" onClick={copyEmail} data-testid="button-copy-email">
-              {copied ? <Check size={15} /> : <Copy size={15} />}
-              {copied ? 'Copied' : 'Copy email'}
-            </button>
-          </div>
         </div>
         <form className="form" onSubmit={onSubmit} aria-label="Contact form">
           <div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" required autoComplete="name" data-testid="input-contact-name" /></div>

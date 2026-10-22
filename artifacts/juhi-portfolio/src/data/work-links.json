@@ -250,18 +250,6 @@
       }
     ]
   },
-  "contact": [
-    {
-      "label": "Personal email",
-      "href": "mailto:dwivedijuhi01@gmail.com",
-      "testId": "link-direct-email"
-    },
-    {
-      "label": "IIT Patna email",
-      "href": "mailto:juhi_pa2502mth124@iitp.ac.in",
-      "testId": "link-iitp-email"
-    }
-  ],
   "volunteering": {
     "ieee": [
       {
