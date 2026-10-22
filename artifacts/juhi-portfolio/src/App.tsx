@@ -219,6 +219,35 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noreferrer">{children} <ArrowUpRight size={13} aria-hidden="true" /></a>;
 }
 
+type MediaLink = { label: string; href: string; platform: string };
+
+const featuredLinks: MediaLink[] = [
+  { label: 'IIT Patna CEQIP · Facebook video', href: 'https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/', platform: 'Facebook video' },
+  { label: 'Instagram · Reel', href: 'https://www.instagram.com/reels/DZUV8aKiZWY/', platform: 'Instagram reel' },
+  { label: 'Amity University · Event feature', href: 'https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&pgidtrail=115&typeId=2&EventsId=15081', platform: 'Amity University' },
+  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/', platform: 'LinkedIn' },
+  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/', platform: 'LinkedIn' },
+  { label: 'Instagram · Feature', href: 'https://www.instagram.com/p/C_srgW7Il17/', platform: 'Instagram post' },
+  { label: 'Times of India · Mukta', href: 'https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms', platform: 'Times of India' },
+];
+
+const talkLinks: MediaLink[] = [
+  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/', platform: 'LinkedIn' },
+  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/Deturp2jF4A/', platform: 'Instagram post' },
+  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/DSTWGLPE_Op/', platform: 'Instagram post' },
+  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/', platform: 'LinkedIn' },
+];
+
+const otherLinks: MediaLink[] = [
+  { label: 'ResearchGate profile', href: 'https://www.researchgate.net/profile/Juhi-Dwivedi', platform: 'ResearchGate' },
+];
+
+const mediaGroups = [
+  { title: 'Featured', links: featuredLinks },
+  { title: 'Talks', links: talkLinks },
+  { title: 'Others', links: otherLinks },
+];
+
 function About() {
   return (
     <section className="page" data-testid="page-about">
@@ -254,24 +283,11 @@ function About() {
             <Ext href="https://drive.google.com/file/d/1EXYcSPwehm-w8BgjU-KT7eHhBj40tYp9/view?usp=sharing">Finalist, Smart India Hackathon 2022</Ext>
             <Ext href="https://drive.google.com/file/d/1sSrSVEXkjBlalsbMgDmQy_tAmXi2i5cK/view">2nd prize, IIIT Allahabad WIE ILS — Sushrut Samitah</Ext>
           </dd></div>
-          <div className="notebook-row"><dt>Featured</dt><dd>
-            <Ext href="https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/">IIT Patna CEQIP · Facebook video</Ext>
-            <Ext href="https://www.instagram.com/reels/DZUV8aKiZWY/">Instagram · Reel</Ext>
-            <Ext href="https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&amp;pgidtrail=115&amp;typeId=2&amp;EventsId=15081">Amity University · Event feature</Ext>
-            <Ext href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/">LinkedIn · Feature</Ext>
-            <Ext href="https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/">LinkedIn · Feature</Ext>
-            <Ext href="https://www.instagram.com/p/C_srgW7Il17/">Instagram · Feature</Ext>
-            <Ext href="https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms">Times of India · Mukta</Ext>
-          </dd></div>
-          <div className="notebook-row"><dt>Talks</dt><dd>
-            <Ext href="https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/">LinkedIn · Talk</Ext>
-            <Ext href="https://www.instagram.com/p/Deturp2jF4A/">Instagram · Talk</Ext>
-            <Ext href="https://www.instagram.com/p/DSTWGLPE_Op/">Instagram · Talk</Ext>
-            <Ext href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/">LinkedIn · Talk</Ext>
-          </dd></div>
-          <div className="notebook-row"><dt>Others</dt><dd>
-            <Ext href="https://www.researchgate.net/profile/Juhi-Dwivedi">ResearchGate profile</Ext>
-          </dd></div>
+          {mediaGroups.map((group) => (
+            <div className="notebook-row" key={group.title}><dt>{group.title}</dt><dd>
+              {group.links.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
+            </dd></div>
+          ))}
           <div className="notebook-row"><dt>Programs</dt><dd>
             <span>University merit scholarship, 100%</span>
             <span>Grow With Google scholarship</span>
@@ -340,16 +356,39 @@ function Volunteering() {
   );
 }
 
-function EmptyPage({ kind }: { kind: 'notes' | 'album' }) {
-  const notes = kind === 'notes';
+function Album() {
   return (
-    <section className="page" data-testid={`page-${kind}`}>
-      <PageIntro eyebrow={notes ? '04 / notes' : '05 / album'} title={notes ? 'Quiet, for now.' : 'A wall waiting for photographs.'} description={notes ? 'A future home for markdown notes, when there are notes to share.' : 'A future home for scans and photographs, when there are photographs to share.'} />
+    <section className="page" data-testid="page-album">
+      <PageIntro eyebrow="05 / album" title="A few moments on the record." description="Features, talks, and a few places to find me — gathered in one small collection." />
+      <div className="album-groups">
+        {mediaGroups.map((group) => (
+          <section className="album-group" key={group.title} aria-labelledby={`album-${group.title.toLowerCase()}`}>
+            <h2 className="album-group-title" id={`album-${group.title.toLowerCase()}`}>{group.title}</h2>
+            <div className="album-grid">
+              {group.links.map((link) => (
+                <a className="album-card" key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                  <span className="album-card-platform">{link.platform}</span>
+                  <span className="album-card-title">{link.label}</span>
+                  <span className="album-card-action">Open link <ArrowUpRight size={14} aria-hidden="true" /></span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function EmptyPage() {
+  return (
+    <section className="page" data-testid="page-notes">
+      <PageIntro eyebrow="04 / notes" title="Quiet, for now." description="A future home for markdown notes, when there are notes to share." />
       <div className="empty-state">
         <div className="empty-state-content">
-          {notes ? <BookOpen size={30} color="var(--accent)" aria-hidden="true" /> : <Sparkles size={30} color="var(--accent)" aria-hidden="true" />}
-          <h2>{notes ? 'No notes yet.' : 'No album entries yet.'}</h2>
-          <p>{notes ? 'This space stays empty until Juhi writes something public.' : 'This space stays empty until Juhi adds photos.'}</p>
+          <BookOpen size={30} color="var(--accent)" aria-hidden="true" />
+          <h2>No notes yet.</h2>
+          <p>This space stays empty until Juhi writes something public.</p>
         </div>
       </div>
     </section>
@@ -407,8 +446,8 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/work" component={Work} />
         <Route path="/volunteering" component={Volunteering} />
-        <Route path="/notes"><EmptyPage kind="notes" /></Route>
-        <Route path="/album"><EmptyPage kind="album" /></Route>
+        <Route path="/notes" component={EmptyPage} />
+        <Route path="/album" component={Album} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>
