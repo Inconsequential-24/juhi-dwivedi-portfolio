@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import {
   ArrowUpRight,
   BookOpen,
-  Check,
-  Copy,
   ExternalLink,
   HeartHandshake,
   Mail,
@@ -13,6 +11,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { submitContactMessage, type ContactMessageInput } from '@workspace/api-client-react';
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
 import workLinks from '@/data/work-links.json';
@@ -252,7 +251,7 @@ const mediaGroups = [
 function About() {
   return (
     <section className="page" data-testid="page-about">
-      <PageIntro eyebrow="01 / about" title="The long version." description="Education, research, recognition, and the toolkit — taken from Juhi’s CV, with the original links." />
+      <PageIntro eyebrow="01 / about" title="The long version." description="“I hope you’re pleased with yourselves. We could all have been killed — or worse, expelled!” — Hermione Granger." />
       <div className="split">
         <div className="prose">
           <p>Software engineer building AI-driven systems and scalable data infrastructure, across AI/ML, data engineering, backend development, cloud platforms, and distributed systems.</p>
@@ -353,7 +352,7 @@ function Work() {
 function Volunteering() {
   return (
     <section className="page" data-testid="page-volunteering">
-      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="Leadership, mentorship, and community work named in the CV." />
+      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me? Books! And cleverness! There are more important things — friendship and bravery.” — Hermione Granger." />
       <dl className="notebook-list">
         <div className="notebook-row" data-testid="cause-0"><dt>IEEE</dt><dd><strong>Women in Engineering</strong>Led the WIE branch for women in STEM. <Ext href="https://drive.google.com/file/d/1Lnt4feTEZkNzyn9wFiWmlRIsNlgTTv5g/view?usp=sharing">Certificate</Ext><strong>IEEE Chair</strong>Organised drives for under-privileged children.</dd></div>
         <div className="notebook-row" data-testid="cause-1"><dt>Mentorship</dt><dd><strong>Smart India Hackathon 2024</strong>Mentored a team that reached the Grand Finale. <Ext href="https://drive.google.com/file/d/1vvx9jirnw9vxGdVpO-cadF9uvcAVakHo/view">Certificate</Ext><strong>Unstop</strong>Top mentor for 180+ mentees on DSA, internships, and projects. <Ext href="https://unstop.com/mentor/juhi24">Profile</Ext><strong>Peer mentor</strong>200+ juniors on careers, skills, and projects.</dd></div>
@@ -460,30 +459,42 @@ function EmptyPage() {
 
 function Contact() {
   const [status, setStatus] = useState('');
-  const [copied, setCopied] = useState(false);
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if ((form.elements.namedItem('website') as HTMLInputElement).value) return;
-    setStatus('Form preview captured locally. No email was sent — use the direct email below to reach Juhi.');
-    form.reset();
-  };
-  const copyEmail = async () => {
-    await navigator.clipboard?.writeText('dwivedijuhi01@gmail.com');
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    const formData = new FormData(form);
+    const message: ContactMessageInput = {
+      name: String(formData.get('name') ?? '').trim(),
+      email: String(formData.get('email') ?? '').trim(),
+      message: String(formData.get('message') ?? '').trim(),
+      website: String(formData.get('website') ?? ''),
+    };
+
+    setSubmitting(true);
+    setStatus('Sending your note…');
+    try {
+      const result = await submitContactMessage(message);
+      if (!result.sent) {
+        setStatus('I couldn’t send that note. Please try again.');
+        return;
+      }
+      form.reset();
+      setStatus('Your note has been sent to my inbox. Thank you for writing.');
+    } catch {
+      setStatus('Your note couldn’t be delivered right now. Please try again shortly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
   return (
     <section className="page" data-testid="page-contact">
-      <PageIntro eyebrow="06 / contact" title="Let’s make a small beginning." description="A polished contact form, with a direct route for when you would rather not fill one out." />
+      <PageIntro eyebrow="06 / contact" title="Let’s make a small beginning." description="No owl required: leave a note, and it’ll make its way to my inbox." />
       <div className="contact-grid">
         <div className="contact-copy">
           <Mail size={28} color="var(--accent)" aria-hidden="true" />
           <h2>Good questions welcome.</h2>
-          <p>Use the form for a thoughtful hello. It stays client-only in this build and will never pretend a message was delivered.</p>
-          <a className="direct-email" href="mailto:dwivedijuhi01@gmail.com" data-testid="link-direct-email">dwivedijuhi01@gmail.com</a>
-          <a className="direct-email" href="mailto:juhi_pa2502mth124@iitp.ac.in" data-testid="link-iitp-email">juhi_pa2502mth124@iitp.ac.in</a>
-          <div className="actions" style={{ marginTop: 14 }}><button type="button" className="button secondary" onClick={copyEmail} data-testid="button-copy-email">{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy email'}</button></div>
+          <p>Send a note, a question, or a spellbinding idea. I’ll read it in my inbox.</p>
         </div>
         <form className="form" onSubmit={onSubmit} aria-label="Contact form">
           <div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" required autoComplete="name" data-testid="input-contact-name" /></div>
@@ -491,7 +502,7 @@ function Contact() {
           <div className="field"><label htmlFor="message">A note</label><textarea id="message" name="message" required data-testid="textarea-contact-message" /></div>
           <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
           <div className="form-status" aria-live="polite" data-testid="status-contact">{status}</div>
-          <button type="submit" className="button primary" data-testid="button-submit-contact">Keep it local for now <Send size={15} /></button>
+          <button type="submit" className="button primary" disabled={submitting} data-testid="button-submit-contact">{submitting ? 'Sending…' : 'Send message'} <Send size={15} /></button>
         </form>
       </div>
       <div className="socials" aria-label="More public links" style={{ marginTop: 70 }}>
