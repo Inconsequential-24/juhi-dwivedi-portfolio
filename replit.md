@@ -6,14 +6,14 @@ A playful, accessible personal portfolio for Juhi Dwivedi, built around her real
 
 - Install dependencies with `CI=true pnpm install --frozen-lockfile` (the `CI` flag allows pnpm to replace imported `node_modules` without an interactive prompt).
 - Start the existing Replit workflow **artifacts/juhi-portfolio: web** to open the portfolio at `/` in Preview. It runs `pnpm --filter @workspace/juhi-portfolio run dev` and supplies the required `PORT` and `BASE_PATH` automatically.
-- The portfolio is frontend-only and needs no secrets, database, or supporting API server.
+- The portfolio is frontend-only; its pages do not depend on the API server.
 - `pnpm --filter @workspace/juhi-portfolio run typecheck` — check the portfolio's TypeScript.
-- Optional supporting API: start **artifacts/api-server: API Server** to supply its configured port automatically. It is not needed by the portfolio.
+- Start **artifacts/api-server: API Server** to run the Express API. Its current health endpoint is `GET /api/healthz`; check it with `curl http://localhost:80/api/healthz`. It returns `{"status":"ok"}` and does not require the database.
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Optional database tooling requires `DATABASE_URL` — a Postgres connection string. It is not needed to run the portfolio.
+- Database schema tooling requires `DATABASE_URL` — a Postgres connection string. It is not needed to run the portfolio or the API health endpoint.
 
 ## Stack
 
