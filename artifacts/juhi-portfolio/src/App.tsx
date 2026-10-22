@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import {
   ArrowUpRight,
   BookOpen,
+  Check,
+  Copy,
   ExternalLink,
   HeartHandshake,
   Mail,
@@ -14,8 +16,13 @@ import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter
 import { submitContactMessage, type ContactMessageInput } from '@workspace/api-client-react';
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
-import workLinks from '@/data/work-links.json';
+import portfolioLinks from '@/data/work-links.json';
 import '@/index.css';
+
+const workLinks = portfolioLinks.work;
+const socialLinks = portfolioLinks.profiles;
+const mediaGroups = portfolioLinks.about.mediaGroups;
+type MediaLink = (typeof mediaGroups)[number]['links'][number];
 
 type Theme = 'light' | 'dark' | 'pink';
 type Language = 'en' | 'hi' | 'bn' | 'kn' | 'ta' | 'te' | 'mr';
@@ -56,13 +63,6 @@ const navItems = [
   { href: '/notes', key: 'notes' },
   { href: '/album', key: 'album' },
   { href: '/contact', key: 'contact' },
-];
-
-const socialLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/juhi-dwivedi' },
-  { label: 'GitHub', href: 'https://github.com/Inconsequential-24' },
-  { label: 'LeetCode', href: 'https://leetcode.com/Juhi_24/' },
-  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=4gcYvTQAAAAJ&hl=en' },
 ];
 
 function usePreferenceState(): Preferences {
@@ -219,35 +219,6 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noreferrer">{children} <ArrowUpRight size={13} aria-hidden="true" /></a>;
 }
 
-type MediaLink = { label: string; href: string; platform: string; previewUrl?: string };
-
-const featuredLinks: MediaLink[] = [
-  { label: 'IIT Patna CEQIP · Facebook video', href: 'https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/', platform: 'Facebook video', previewUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent('https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/')}&show_text=false&width=500` },
-  { label: 'Instagram · Reel', href: 'https://www.instagram.com/reels/DZUV8aKiZWY/', platform: 'Instagram reel', previewUrl: 'https://www.instagram.com/reel/DZUV8aKiZWY/embed' },
-  { label: 'Amity University · Event feature', href: 'https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&pgidtrail=115&typeId=2&EventsId=15081', platform: 'Amity University' },
-  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7410581021261410304/' },
-  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:activity:7033975130552758272/' },
-  { label: 'Instagram · Feature', href: 'https://www.instagram.com/p/C_srgW7Il17/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/C_srgW7Il17/embed' },
-  { label: 'Times of India · Mukta', href: 'https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms', platform: 'Times of India' },
-];
-
-const talkLinks: MediaLink[] = [
-  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7383033486313660416/' },
-  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/Deturp2jF4A/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/Deturp2jF4A/embed' },
-  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/DSTWGLPE_Op/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/DSTWGLPE_Op/embed' },
-  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7416118395047235584/' },
-];
-
-const otherLinks: MediaLink[] = [
-  { label: 'ResearchGate profile', href: 'https://www.researchgate.net/profile/Juhi-Dwivedi', platform: 'ResearchGate' },
-];
-
-const mediaGroups = [
-  { title: 'Featured', links: featuredLinks },
-  { title: 'Talks', links: talkLinks },
-  { title: 'Others', links: otherLinks },
-];
-
 function About() {
   return (
     <section className="page" data-testid="page-about">
@@ -259,29 +230,20 @@ function About() {
         </div>
         <dl className="notebook-list">
           <div className="notebook-row"><dt>Education</dt><dd>
-            <strong>M.Tech. CS&amp;E, IIT Patna</strong>9.70 CGPA · 2025–27 · <Ext href="https://drive.google.com/file/d/1UhjAAM_-qwxNlo89VUGU_MR3wcUlo-1H/view?usp=sharing">Transcript</Ext>
-            <strong>B.Tech. CS&amp;E (Hons. AI &amp; ML), Amity University UP</strong>9.38 CGPA · 2021–2025 · <Ext href="https://drive.google.com/file/d/14aE1-qCYXZeENILnoe8xNRYtIUCQNdWM/view?usp=sharing">Degree</Ext>
-            <strong>Senior Secondary (PCBM), CBSE</strong>94% · 2019 · <Ext href="https://drive.google.com/file/d/1LYgqqrMIMB_OZNR-z2tbsBs72xDCnUFN/view?usp=sharing">Marksheet</Ext>
+            <strong>M.Tech. CS&amp;E, IIT Patna</strong>9.70 CGPA · 2025–27 · <Ext href={portfolioLinks.about.education[0].href}>{portfolioLinks.about.education[0].label}</Ext>
+            <strong>B.Tech. CS&amp;E (Hons. AI &amp; ML), Amity University UP</strong>9.38 CGPA · 2021–2025 · <Ext href={portfolioLinks.about.education[1].href}>{portfolioLinks.about.education[1].label}</Ext>
+            <strong>Senior Secondary (PCBM), CBSE</strong>94% · 2019 · <Ext href={portfolioLinks.about.education[2].href}>{portfolioLinks.about.education[2].label}</Ext>
           </dd></div>
           <div className="notebook-row"><dt>Research</dt><dd>
             <strong>Publications</strong>
-            <Ext href="https://www.google.co.in/books/edition/Concepts_of_Artificial_Intelligence_and/UqIIEQAAQBAJ?hl=en&gbpv=1&dq=info:IQFAT44RRnEJ:scholar.google.com&pg=PA137&printsec=frontcover">Reshaping the Pathology: An AI Perspective — Taylor &amp; Francis</Ext>
-            <Ext href="https://ieeexplore.ieee.org/abstract/document/10983664">Deep Learning for Cardiovascular Health — IEEE UPCON 2024</Ext>
-            <Ext href="https://link.springer.com/chapter/10.1007/978-3-031-77078-4_1">Securing Resource Sharing in Meta Universities — Springer</Ext>
-            <Ext href="https://www.google.co.in/books/edition/Supply_Chain_Management/OdEdEQAAQBAJ?hl=en&gbpv=1&dq=info:zheXzp0kDeMJ:scholar.google.com&pg=PA188&printsec=frontcover">Blockchain Application in Healthcare Supply</Ext>
+            {portfolioLinks.about.research.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
             <strong>Patents</strong>
-            <Ext href="https://drive.google.com/file/d/1TV-wx2qALcLQ4kgQqBrvhT7hPJr0JLAf/view?usp=sharing">Wait-Think-Conclude — certificate</Ext>
-            <Ext href="https://drive.google.com/file/d/102Tk4gFaAXx78g1oltFJTFZDCwWYJVEg/view?usp=sharing">Oral Cancer Detection Device — certificate</Ext>
+            {portfolioLinks.about.patents.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
           </dd></div>
           <div className="notebook-row"><dt>Recognition</dt><dd>
-            <Ext href="https://drive.google.com/file/d/1x4b1cRdyDX0g1wv7WmZUhM5J0f-0KHSM/view?usp=sharing">Gold Medalist, Amity University</Ext>
-            <Ext href="https://drive.google.com/file/d/1X0mxdVycS7rI0lFCpjMMhir20dxFoX5L/view?usp=sharing">Shree Baljit Shastri Award</Ext>
-            <Ext href="https://drive.google.com/file/d/1GPYLcgg1-9UP4-hvCgY5bjEDAyeekea_/view?usp=sharing">Corporate Award, best campus placement</Ext>
+            {portfolioLinks.about.recognition.slice(0, 3).map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
             <span>eLitmus PH score 98.43%</span>
-            <Ext href="https://drive.google.com/file/d/1X1sn-8EWRJDwmedLIPUgGa7lqICym6pv/view?usp=sharing">Gold Medalist, HealthHack’25</Ext>
-            <Ext href="https://drive.google.com/file/d/1zAZ0QeGajZiBzdPLFdfOK36mWE7F5O58/view">1st prize, IEEE Ideathon</Ext>
-            <Ext href="https://drive.google.com/file/d/1EXYcSPwehm-w8BgjU-KT7eHhBj40tYp9/view?usp=sharing">Finalist, Smart India Hackathon 2022</Ext>
-            <Ext href="https://drive.google.com/file/d/1sSrSVEXkjBlalsbMgDmQy_tAmXi2i5cK/view">2nd prize, IIIT Allahabad WIE ILS — Sushrut Samitah</Ext>
+            {portfolioLinks.about.recognition.slice(3).map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
           </dd></div>
           {mediaGroups.map((group) => (
             <div className="notebook-row" key={group.title}><dt>{group.title}</dt><dd>
@@ -297,12 +259,7 @@ function About() {
             <span>AnitaB.org student member</span>
           </dd></div>
           <div className="notebook-row"><dt>Certificates</dt><dd>
-            <Ext href="https://www.credly.com/badges/bb762af6-4a33-4f26-9562-85d3bcfe0c7d/public_url">GitHub Foundations</Ext>
-            <Ext href="https://www.coursera.org/account/accomplishments/verify/5BFZWAUQASHG">Google Cybersecurity</Ext>
-            <Ext href="https://www.hackerrank.com/certificates/ae085847afca">HackerRank SQL</Ext>
-            <Ext href="https://drive.google.com/file/d/1ACq20LDAZOtKLZhYyx0k0ma5mjZeWHis/view?usp=sharing">Cisco CCNAv5</Ext>
-            <Ext href="https://drive.google.com/file/d/1aGC2DmYDLW9QhAc8S3d_Ze490GdXFmV5/view?usp=sharing">ServiceNow Predictive Intelligence</Ext>
-            <Ext href="https://www.scrumstudy.com/certification/verify?type=SFC&number=1107550">Scrum Fundamentals (SFC)</Ext>
+            {portfolioLinks.about.certificates.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}
           </dd></div>
           <div className="notebook-row"><dt>Toolkit</dt><dd>
             <strong>Languages</strong>Java, Python, C/C++, JavaScript/TypeScript, SQL
@@ -354,8 +311,8 @@ function Volunteering() {
     <section className="page" data-testid="page-volunteering">
       <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me? Books! And cleverness! There are more important things — friendship and bravery.” — Hermione Granger." />
       <dl className="notebook-list">
-        <div className="notebook-row" data-testid="cause-0"><dt>IEEE</dt><dd><strong>Women in Engineering</strong>Led the WIE branch for women in STEM. <Ext href="https://drive.google.com/file/d/1Lnt4feTEZkNzyn9wFiWmlRIsNlgTTv5g/view?usp=sharing">Certificate</Ext><strong>IEEE Chair</strong>Organised drives for under-privileged children.</dd></div>
-        <div className="notebook-row" data-testid="cause-1"><dt>Mentorship</dt><dd><strong>Smart India Hackathon 2024</strong>Mentored a team that reached the Grand Finale. <Ext href="https://drive.google.com/file/d/1vvx9jirnw9vxGdVpO-cadF9uvcAVakHo/view">Certificate</Ext><strong>Unstop</strong>Top mentor for 180+ mentees on DSA, internships, and projects. <Ext href="https://unstop.com/mentor/juhi24">Profile</Ext><strong>Peer mentor</strong>200+ juniors on careers, skills, and projects.</dd></div>
+        <div className="notebook-row" data-testid="cause-0"><dt>IEEE</dt><dd><strong>Women in Engineering</strong>Led the WIE branch for women in STEM. {portfolioLinks.volunteering.ieee.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>IEEE Chair</strong>Organised drives for under-privileged children.</dd></div>
+        <div className="notebook-row" data-testid="cause-1"><dt>Mentorship</dt><dd><strong>Smart India Hackathon 2024</strong>Mentored a team that reached the Grand Finale. {portfolioLinks.volunteering.mentorship.smartIndia.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Unstop</strong>Top mentor for 180+ mentees on DSA, internships, and projects. {portfolioLinks.volunteering.mentorship.unstop.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Peer mentor</strong>200+ juniors on careers, skills, and projects.</dd></div>
         <div className="notebook-row" data-testid="cause-2"><dt>Community</dt><dd><strong>Grace Hopper Celebration 2025</strong>Globally selected editor and reviewer of session proposals.<strong>Amiphoria 2023 &amp; 2024</strong>Technical head. Fest site for 100K+ attendees.<strong>Open source</strong>GSSoC and SWoC 2024.</dd></div>
       </dl>
       <div className="actions" style={{ marginTop: 44 }}><Link href="/contact" className="button primary" data-testid="link-volunteering-contact"><HeartHandshake size={16} /> Reach out about a cause</Link></div>
@@ -460,6 +417,8 @@ function EmptyPage() {
 function Contact() {
   const [status, setStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const personalEmail = portfolioLinks.contact[0].href.slice('mailto:'.length);
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -487,6 +446,11 @@ function Contact() {
       setSubmitting(false);
     }
   };
+  const copyEmail = async () => {
+    await navigator.clipboard?.writeText(personalEmail);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
   return (
     <section className="page" data-testid="page-contact">
       <PageIntro eyebrow="06 / contact" title="Let’s make a small beginning." description="No owl required: leave a note, and it’ll make its way to my inbox." />
@@ -495,6 +459,22 @@ function Contact() {
           <Mail size={28} color="var(--accent)" aria-hidden="true" />
           <h2>Good questions welcome.</h2>
           <p>Send a note, a question, or a spellbinding idea. I’ll read it in my inbox.</p>
+          {portfolioLinks.contact.map((link) => (
+            <a
+              key={link.href}
+              className="direct-email"
+              href={link.href}
+              data-testid={link.testId}
+            >
+              {link.href.slice('mailto:'.length)}
+            </a>
+          ))}
+          <div className="actions" style={{ marginTop: 14 }}>
+            <button type="button" className="button secondary" onClick={copyEmail} data-testid="button-copy-email">
+              {copied ? <Check size={15} /> : <Copy size={15} />}
+              {copied ? 'Copied' : 'Copy email'}
+            </button>
+          </div>
         </div>
         <form className="form" onSubmit={onSubmit} aria-label="Contact form">
           <div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" required autoComplete="name" data-testid="input-contact-name" /></div>

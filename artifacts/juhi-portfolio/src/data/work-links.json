@@ -1,56 +1,284 @@
 {
-  "experience": {
-    "algosec": [
-      { "label": "AlgoSec", "href": "https://www.algosec.com/" }
-    ],
-    "natfirst": [
+  "work": {
+    "experience": {
+      "algosec": [
+        { "label": "AlgoSec", "href": "https://www.algosec.com/" }
+      ],
+      "natfirst": [
+        {
+          "label": "TruthIn",
+          "href": "https://play.google.com/store/apps/details?id=com.natfirst.truthin&hl=en_IN"
+        }
+      ],
+      "irde": [
+        {
+          "label": "Official IRDE page",
+          "href": "https://www.indiascienceandtechnology.gov.in/organisations/ministry-and-departments/defence-research-and-development-organisation-drdo-govt-india/instruments-research-development-establishment-irde"
+        }
+      ],
+      "wordsworth": [
+        { "label": "Wordsworth AI", "href": "https://www.getwordsworth.ai/" }
+      ],
+      "avaomme": [
+        { "label": "IIT Bombay Climate IDP", "href": "https://www.climate.iitb.ac.in/" }
+      ]
+    },
+    "projects": {
+      "studyBuddy": [
+        { "label": "Live site", "href": "https://juhidwivedi.online/" },
+        {
+          "label": "Project deck",
+          "href": "https://claude.ai/artifact/WPqcimWHK8rX3R9NYW4jtk#slide-3dd33bdac6c2"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/Inconsequential-24/studybuddy"
+        }
+      ],
+      "sushrutSamitah": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/Inconsequential-24/CNN_PCG",
+          "testId": "link-work-sushrut"
+        }
+      ],
+      "mukta": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/Inconsequential-24/Mukta",
+          "testId": "link-work-mukta"
+        },
+        {
+          "label": "Times of India",
+          "href": "https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms"
+        }
+      ]
+    }
+  },
+  "profiles": [
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/juhi-dwivedi" },
+    { "label": "GitHub", "href": "https://github.com/Inconsequential-24" },
+    { "label": "LeetCode", "href": "https://leetcode.com/Juhi_24/" },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=4gcYvTQAAAAJ&hl=en"
+    }
+  ],
+  "about": {
+    "education": [
       {
-        "label": "TruthIn",
-        "href": "https://play.google.com/store/apps/details?id=com.natfirst.truthin&hl=en_IN"
+        "label": "Transcript",
+        "href": "https://drive.google.com/file/d/1UhjAAM_-qwxNlo89VUGU_MR3wcUlo-1H/view?usp=sharing"
+      },
+      {
+        "label": "Degree",
+        "href": "https://drive.google.com/file/d/14aE1-qCYXZeENILnoe8xNRYtIUCQNdWM/view?usp=sharing"
+      },
+      {
+        "label": "Marksheet",
+        "href": "https://drive.google.com/file/d/1LYgqqrMIMB_OZNR-z2tbsBs72xDCnUFN/view?usp=sharing"
       }
     ],
-    "irde": [
+    "research": [
       {
-        "label": "Official IRDE page",
-        "href": "https://www.indiascienceandtechnology.gov.in/organisations/ministry-and-departments/defence-research-and-development-organisation-drdo-govt-india/instruments-research-development-establishment-irde"
+        "label": "Reshaping the Pathology: An AI Perspective — Taylor & Francis",
+        "href": "https://www.google.co.in/books/edition/Concepts_of_Artificial_Intelligence_and/UqIIEQAAQBAJ?hl=en&gbpv=1&dq=info:IQFAT44RRnEJ:scholar.google.com&pg=PA137&printsec=frontcover"
+      },
+      {
+        "label": "Deep Learning for Cardiovascular Health — IEEE UPCON 2024",
+        "href": "https://ieeexplore.ieee.org/abstract/document/10983664"
+      },
+      {
+        "label": "Securing Resource Sharing in Meta Universities — Springer",
+        "href": "https://link.springer.com/chapter/10.1007/978-3-031-77078-4_1"
+      },
+      {
+        "label": "Blockchain Application in Healthcare Supply",
+        "href": "https://www.google.co.in/books/edition/Supply_Chain_Management/OdEdEQAAQBAJ?hl=en&gbpv=1&dq=info:zheXzp0kDeMJ:scholar.google.com&pg=PA188&printsec=frontcover"
       }
     ],
-    "wordsworth": [
-      { "label": "Wordsworth AI", "href": "https://www.getwordsworth.ai/" }
+    "patents": [
+      {
+        "label": "Wait-Think-Conclude — certificate",
+        "href": "https://drive.google.com/file/d/1TV-wx2qALcLQ4kgQqBrvhT7hPJr0JLAf/view?usp=sharing"
+      },
+      {
+        "label": "Oral Cancer Detection Device — certificate",
+        "href": "https://drive.google.com/file/d/102Tk4gFaAXx78g1oltFJTFZDCwWYJVEg/view?usp=sharing"
+      }
     ],
-    "avaomme": [
-      { "label": "IIT Bombay Climate IDP", "href": "https://www.climate.iitb.ac.in/" }
+    "recognition": [
+      {
+        "label": "Gold Medalist, Amity University",
+        "href": "https://drive.google.com/file/d/1x4b1cRdyDX0g1wv7WmZUhM5J0f-0KHSM/view?usp=sharing"
+      },
+      {
+        "label": "Shree Baljit Shastri Award",
+        "href": "https://drive.google.com/file/d/1X0mxdVycS7rI0lFCpjMMhir20dxFoX5L/view?usp=sharing"
+      },
+      {
+        "label": "Corporate Award, best campus placement",
+        "href": "https://drive.google.com/file/d/1GPYLcgg1-9UP4-hvCgY5bjEDAyeekea_/view?usp=sharing"
+      },
+      {
+        "label": "Gold Medalist, HealthHack’25",
+        "href": "https://drive.google.com/file/d/1X1sn-8EWRJDwmedLIPUgGa7lqICym6pv/view?usp=sharing"
+      },
+      {
+        "label": "1st prize, IEEE Ideathon",
+        "href": "https://drive.google.com/file/d/1zAZ0QeGajZiBzdPLFdfOK36mWE7F5O58/view"
+      },
+      {
+        "label": "Finalist, Smart India Hackathon 2022",
+        "href": "https://drive.google.com/file/d/1EXYcSPwehm-w8BgjU-KT7eHhBj40tYp9/view?usp=sharing"
+      },
+      {
+        "label": "2nd prize, IIIT Allahabad WIE ILS — Sushrut Samitah",
+        "href": "https://drive.google.com/file/d/1sSrSVEXkjBlalsbMgDmQy_tAmXi2i5cK/view"
+      }
+    ],
+    "mediaGroups": [
+      {
+        "title": "Featured",
+        "links": [
+          {
+            "label": "IIT Patna CEQIP · Facebook video",
+            "href": "https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/",
+            "platform": "Facebook video",
+            "previewUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fiitpatnacepqip%2Fvideos%2Fexperience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc%2F1015179270873308%2F&show_text=false&width=500"
+          },
+          {
+            "label": "Instagram · Reel",
+            "href": "https://www.instagram.com/reels/DZUV8aKiZWY/",
+            "platform": "Instagram reel",
+            "previewUrl": "https://www.instagram.com/reel/DZUV8aKiZWY/embed"
+          },
+          {
+            "label": "Amity University · Event feature",
+            "href": "https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&pgidtrail=115&typeId=2&EventsId=15081",
+            "platform": "Amity University"
+          },
+          {
+            "label": "LinkedIn · Feature",
+            "href": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/",
+            "platform": "LinkedIn",
+            "previewUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7410581021261410304/"
+          },
+          {
+            "label": "LinkedIn · Feature",
+            "href": "https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/",
+            "platform": "LinkedIn",
+            "previewUrl": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7033975130552758272/"
+          },
+          {
+            "label": "Instagram · Feature",
+            "href": "https://www.instagram.com/p/C_srgW7Il17/",
+            "platform": "Instagram post",
+            "previewUrl": "https://www.instagram.com/p/C_srgW7Il17/embed"
+          },
+          {
+            "label": "Times of India · Mukta",
+            "href": "https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms",
+            "platform": "Times of India"
+          }
+        ]
+      },
+      {
+        "title": "Talks",
+        "links": [
+          {
+            "label": "LinkedIn · Talk",
+            "href": "https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/",
+            "platform": "LinkedIn",
+            "previewUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7383033486313660416/"
+          },
+          {
+            "label": "Instagram · Talk",
+            "href": "https://www.instagram.com/p/Deturp2jF4A/",
+            "platform": "Instagram post",
+            "previewUrl": "https://www.instagram.com/p/Deturp2jF4A/embed"
+          },
+          {
+            "label": "Instagram · Talk",
+            "href": "https://www.instagram.com/p/DSTWGLPE_Op/",
+            "platform": "Instagram post",
+            "previewUrl": "https://www.instagram.com/p/DSTWGLPE_Op/embed"
+          },
+          {
+            "label": "LinkedIn · Talk",
+            "href": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/",
+            "platform": "LinkedIn",
+            "previewUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7416118395047235584/"
+          }
+        ]
+      },
+      {
+        "title": "Others",
+        "links": [
+          {
+            "label": "ResearchGate profile",
+            "href": "https://www.researchgate.net/profile/Juhi-Dwivedi",
+            "platform": "ResearchGate"
+          }
+        ]
+      }
+    ],
+    "certificates": [
+      {
+        "label": "GitHub Foundations",
+        "href": "https://www.credly.com/badges/bb762af6-4a33-4f26-9562-85d3bcfe0c7d/public_url"
+      },
+      {
+        "label": "Google Cybersecurity",
+        "href": "https://www.coursera.org/account/accomplishments/verify/5BFZWAUQASHG"
+      },
+      {
+        "label": "HackerRank SQL",
+        "href": "https://www.hackerrank.com/certificates/ae085847afca"
+      },
+      {
+        "label": "Cisco CCNAv5",
+        "href": "https://drive.google.com/file/d/1ACq20LDAZOtKLZhYyx0k0ma5mjZeWHis/view?usp=sharing"
+      },
+      {
+        "label": "ServiceNow Predictive Intelligence",
+        "href": "https://drive.google.com/file/d/1aGC2DmYDLW9QhAc8S3d_Ze490GdXFmV5/view?usp=sharing"
+      },
+      {
+        "label": "Scrum Fundamentals (SFC)",
+        "href": "https://www.scrumstudy.com/certification/verify?type=SFC&number=1107550"
+      }
     ]
   },
-  "projects": {
-    "studyBuddy": [
-      { "label": "Live site", "href": "https://juhidwivedi.online/" },
+  "contact": [
+    {
+      "label": "Personal email",
+      "href": "mailto:dwivedijuhi01@gmail.com",
+      "testId": "link-direct-email"
+    },
+    {
+      "label": "IIT Patna email",
+      "href": "mailto:juhi_pa2502mth124@iitp.ac.in",
+      "testId": "link-iitp-email"
+    }
+  ],
+  "volunteering": {
+    "ieee": [
       {
-        "label": "Project deck",
-        "href": "https://claude.ai/artifact/WPqcimWHK8rX3R9NYW4jtk#slide-3dd33bdac6c2"
-      },
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Inconsequential-24/studybuddy"
+        "label": "Certificate",
+        "href": "https://drive.google.com/file/d/1Lnt4feTEZkNzyn9wFiWmlRIsNlgTTv5g/view?usp=sharing"
       }
     ],
-    "sushrutSamitah": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Inconsequential-24/CNN_PCG",
-        "testId": "link-work-sushrut"
-      }
-    ],
-    "mukta": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Inconsequential-24/Mukta",
-        "testId": "link-work-mukta"
-      },
-      {
-        "label": "Times of India",
-        "href": "https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms"
-      }
-    ]
+    "mentorship": {
+      "smartIndia": [
+        {
+          "label": "Certificate",
+          "href": "https://drive.google.com/file/d/1vvx9jirnw9vxGdVpO-cadF9uvcAVakHo/view"
+        }
+      ],
+      "unstop": [
+        { "label": "Profile", "href": "https://unstop.com/mentor/juhi24" }
+      ]
+    }
   }
 }

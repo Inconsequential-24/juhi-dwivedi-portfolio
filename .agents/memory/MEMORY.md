@@ -1,0 +1,1 @@
+- [External link checks](external-link-checks.md) — distinguish dead destinations from links the scanner cannot verify due to access or network limits.
