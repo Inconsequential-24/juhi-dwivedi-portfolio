@@ -15,6 +15,7 @@ import {
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
+import workLinks from '@/data/work-links.json';
 import '@/index.css';
 
 type Theme = 'light' | 'dark' | 'pink';
@@ -316,6 +317,13 @@ function About() {
   );
 }
 
+function WorkLink({ label, href, testId }: { label: string; href: string; testId?: string }) {
+  return (
+    <a className="button secondary" href={href} target="_blank" rel="noreferrer" data-testid={testId}>
+      {label} <ArrowUpRight size={15} />
+    </a>
+  );
+}
 function Work() {
   return (
     <section className="page" data-testid="page-work">
@@ -323,19 +331,19 @@ function Work() {
       <div className="work-group" data-testid="work-experience">
         <h2 className="work-group-title">Experience</h2>
         <div className="work-list">
-          <article className="work-item"><span className="work-index">01 / AlgoSec · Oct 2025 – Sep 2026</span><h3>Development Engineer</h3><p>ACE Network Analyzer Core: journal and risk analysis on AWS, Azure, and GCP. Kafka workflows across MS-Metro, Security Manager, and Device Manager. 50+ end-to-end tests and 7 releases on Kubernetes and Jenkins.</p><div className="actions"><a className="button secondary" href="https://www.algosec.com/" target="_blank" rel="noreferrer">AlgoSec <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item"><span className="work-index">02 / Natfirst · Feb 2025 – Sep 2025</span><h3>Data Engineer</h3><p>Core AI/ML work on TruthIn, an Android app with 1M+ users. A YOLOv11 auto-crop model (98% mAP@50, 2.51 ms) and a recommendation system at 95.73% Top-1 accuracy, trained through SageMaker, EC2, and S3.</p><div className="actions"><a className="button secondary" href="https://play.google.com/store/apps/details?id=com.natfirst.truthin&hl=en_IN" target="_blank" rel="noreferrer">TruthIn <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item"><span className="work-index">03 / DRDO IRDE · Jun 2024 – Jan 2025</span><h3>Research Intern</h3><p>Flask tooling for geometric aberration correction in hyperspectral satellite images, cutting manual processing by 95%. Annotation for an AI landmine-detection effort with IIT Hyderabad.</p><div className="actions"><a className="button secondary" href="https://www.indiascienceandtechnology.gov.in/organisations/ministry-and-departments/defence-research-and-development-organisation-drdo-govt-india/instruments-research-development-establishment-irde" target="_blank" rel="noreferrer">Official IRDE page <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item"><span className="work-index">04 / Wordsworth AI · Mar 2024 – Jun 2024</span><h3>Software Engineer Intern</h3><p>Built reusable Shopify components in Liquid, translating Figma design systems into scalable storefront experiences. Evaluated and tested AI tools to streamline e-commerce web development.</p><div className="actions"><a className="button secondary" href="https://www.getwordsworth.ai/" target="_blank" rel="noreferrer">Wordsworth AI <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item"><span className="work-index">05 / Avaomme · Jan 2023 – Jun 2024</span><h3>Web Development Intern</h3><p>Contributed to IIT Bombay’s Climate IDP project and a hospital website CMS, building with PHP and working through an Agile development process.</p><div className="actions"><a className="button secondary" href="https://www.climate.iitb.ac.in/" target="_blank" rel="noreferrer">IIT Bombay Climate IDP <ArrowUpRight size={15} /></a></div></article>
+          <article className="work-item"><span className="work-index">01 / AlgoSec · Oct 2025 – Sep 2026</span><h3>Development Engineer</h3><p>ACE Network Analyzer Core: journal and risk analysis on AWS, Azure, and GCP. Kafka workflows across MS-Metro, Security Manager, and Device Manager. 50+ end-to-end tests and 7 releases on Kubernetes and Jenkins.</p><WorkLinks links={workLinks.experience.algosec} /></article>
+          <article className="work-item"><span className="work-index">02 / Natfirst · Feb 2025 – Sep 2025</span><h3>Data Engineer</h3><p>Core AI/ML work on TruthIn, an Android app with 1M+ users. A YOLOv11 auto-crop model (98% mAP@50, 2.51 ms) and a recommendation system at 95.73% Top-1 accuracy, trained through SageMaker, EC2, and S3.</p><WorkLinks links={workLinks.experience.natfirst} /></article>
+          <article className="work-item"><span className="work-index">03 / DRDO IRDE · Jun 2024 – Jan 2025</span><h3>Research Intern</h3><p>Flask tooling for geometric aberration correction in hyperspectral satellite images, cutting manual processing by 95%. Annotation for an AI landmine-detection effort with IIT Hyderabad.</p><WorkLinks links={workLinks.experience.irde} /></article>
+          <article className="work-item"><span className="work-index">04 / Wordsworth AI · Mar 2024 – Jun 2024</span><h3>Software Engineer Intern</h3><p>Built reusable Shopify components in Liquid, translating Figma design systems into scalable storefront experiences. Evaluated and tested AI tools to streamline e-commerce web development.</p><WorkLinks links={workLinks.experience.wordsworth} /></article>
+          <article className="work-item"><span className="work-index">05 / Avaomme · Jan 2023 – Jun 2024</span><h3>Web Development Intern</h3><p>Contributed to IIT Bombay’s Climate IDP project and a hospital website CMS, building with PHP and working through an Agile development process.</p><WorkLinks links={workLinks.experience.avaomme} /></article>
         </div>
       </div>
       <div className="work-group" data-testid="work-projects">
         <h2 className="work-group-title">Projects</h2>
         <div className="work-list">
-          <article className="work-item"><span className="work-index">01 / PDF-grounded learning · AI</span><h3>StudyBuddy</h3><p>An accessible personal study tutor that teaches, quizzes, and tracks progress using your classroom PDFs, with answers grounded in the source and verified citations back to the page.</p><div className="actions"><a className="button secondary" href="https://juhidwivedi.online/" target="_blank" rel="noreferrer">Live site <ArrowUpRight size={15} /></a><a className="button secondary" href="https://claude.ai/artifact/WPqcimWHK8rX3R9NYW4jtk#slide-3dd33bdac6c2" target="_blank" rel="noreferrer">Project deck <ArrowUpRight size={15} /></a><a className="button secondary" href="https://github.com/Inconsequential-24/studybuddy" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item" data-testid="work-item-sushrut-samitah"><span className="work-index">02 / Flask, CNN, IoT</span><h3>Sushrut Samitah</h3><p>Electronic-stethoscope app that classifies heart sounds from PCG signals at 94% accuracy, with MFCC features and live prediction for remote monitoring. Second prize, IIIT Allahabad WIE ILS.</p><div className="actions"><a className="button secondary" href="https://github.com/Inconsequential-24/CNN_PCG" target="_blank" rel="noreferrer" data-testid="link-work-sushrut">GitHub <ArrowUpRight size={15} /></a></div></article>
-          <article className="work-item" data-testid="work-item-mukta"><span className="work-index">03 / Android, CNN · Times of India</span><h3>Mukta</h3><p>Oral-cancer screening app: 91% lesion-classification accuracy and 93.4% F1 on parametric analysis, tied to a patented biomarker device.</p><div className="actions"><a className="button secondary" href="https://github.com/Inconsequential-24/Mukta" target="_blank" rel="noreferrer" data-testid="link-work-mukta">GitHub <ArrowUpRight size={15} /></a><a className="button secondary" href="https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms" target="_blank" rel="noreferrer">Times of India <ArrowUpRight size={15} /></a></div></article>
+          <article className="work-item"><span className="work-index">01 / PDF-grounded learning · AI</span><h3>StudyBuddy</h3><p>An accessible personal study tutor that teaches, quizzes, and tracks progress using your classroom PDFs, with answers grounded in the source and verified citations back to the page.</p><WorkLinks links={workLinks.projects.studyBuddy} /></article>
+          <article className="work-item" data-testid="work-item-sushrut-samitah"><span className="work-index">02 / Flask, CNN, IoT</span><h3>Sushrut Samitah</h3><p>Electronic-stethoscope app that classifies heart sounds from PCG signals at 94% accuracy, with MFCC features and live prediction for remote monitoring. Second prize, IIIT Allahabad WIE ILS.</p><WorkLinks links={workLinks.projects.sushrutSamitah} /></article>
+          <article className="work-item" data-testid="work-item-mukta"><span className="work-index">03 / Android, CNN · Times of India</span><h3>Mukta</h3><p>Oral-cancer screening app: 91% lesion-classification accuracy and 93.4% F1 on parametric analysis, tied to a patented biomarker device.</p><WorkLinks links={workLinks.projects.mukta} /></article>
         </div>
       </div>
     </section>
@@ -515,3 +523,11 @@ function App() {
 }
 
 export default App;
+
+function WorkLinks({ links }: { links: { label: string; href: string; testId?: string }[] }) {
+  return (
+    <div className="actions">
+      {links.map((link) => <WorkLink key={link.href} {...link} />)}
+    </div>
+  );
+}

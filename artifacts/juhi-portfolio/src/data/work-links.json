@@ -1,0 +1,56 @@
+{
+  "experience": {
+    "algosec": [
+      { "label": "AlgoSec", "href": "https://www.algosec.com/" }
+    ],
+    "natfirst": [
+      {
+        "label": "TruthIn",
+        "href": "https://play.google.com/store/apps/details?id=com.natfirst.truthin&hl=en_IN"
+      }
+    ],
+    "irde": [
+      {
+        "label": "Official IRDE page",
+        "href": "https://www.indiascienceandtechnology.gov.in/organisations/ministry-and-departments/defence-research-and-development-organisation-drdo-govt-india/instruments-research-development-establishment-irde"
+      }
+    ],
+    "wordsworth": [
+      { "label": "Wordsworth AI", "href": "https://www.getwordsworth.ai/" }
+    ],
+    "avaomme": [
+      { "label": "IIT Bombay Climate IDP", "href": "https://www.climate.iitb.ac.in/" }
+    ]
+  },
+  "projects": {
+    "studyBuddy": [
+      { "label": "Live site", "href": "https://juhidwivedi.online/" },
+      {
+        "label": "Project deck",
+        "href": "https://claude.ai/artifact/WPqcimWHK8rX3R9NYW4jtk#slide-3dd33bdac6c2"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Inconsequential-24/studybuddy"
+      }
+    ],
+    "sushrutSamitah": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Inconsequential-24/CNN_PCG",
+        "testId": "link-work-sushrut"
+      }
+    ],
+    "mukta": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Inconsequential-24/Mukta",
+        "testId": "link-work-mukta"
+      },
+      {
+        "label": "Times of India",
+        "href": "https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms"
+      }
+    ]
+  }
+}
