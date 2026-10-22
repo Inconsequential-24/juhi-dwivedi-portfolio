@@ -254,6 +254,24 @@ function About() {
             <Ext href="https://drive.google.com/file/d/1EXYcSPwehm-w8BgjU-KT7eHhBj40tYp9/view?usp=sharing">Finalist, Smart India Hackathon 2022</Ext>
             <Ext href="https://drive.google.com/file/d/1sSrSVEXkjBlalsbMgDmQy_tAmXi2i5cK/view">2nd prize, IIIT Allahabad WIE ILS — Sushrut Samitah</Ext>
           </dd></div>
+          <div className="notebook-row"><dt>Featured</dt><dd>
+            <Ext href="https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/">IIT Patna CEQIP · Facebook video</Ext>
+            <Ext href="https://www.instagram.com/reels/DZUV8aKiZWY/">Instagram · Reel</Ext>
+            <Ext href="https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&amp;pgidtrail=115&amp;typeId=2&amp;EventsId=15081">Amity University · Event feature</Ext>
+            <Ext href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/">LinkedIn · Feature</Ext>
+            <Ext href="https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/">LinkedIn · Feature</Ext>
+            <Ext href="https://www.instagram.com/p/C_srgW7Il17/">Instagram · Feature</Ext>
+            <Ext href="https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms">Times of India · Mukta</Ext>
+          </dd></div>
+          <div className="notebook-row"><dt>Talks</dt><dd>
+            <Ext href="https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/">LinkedIn · Talk</Ext>
+            <Ext href="https://www.instagram.com/p/Deturp2jF4A/">Instagram · Talk</Ext>
+            <Ext href="https://www.instagram.com/p/DSTWGLPE_Op/">Instagram · Talk</Ext>
+            <Ext href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/">LinkedIn · Talk</Ext>
+          </dd></div>
+          <div className="notebook-row"><dt>Others</dt><dd>
+            <Ext href="https://www.researchgate.net/profile/Juhi-Dwivedi">ResearchGate profile</Ext>
+          </dd></div>
           <div className="notebook-row"><dt>Programs</dt><dd>
             <span>University merit scholarship, 100%</span>
             <span>Grow With Google scholarship</span>
