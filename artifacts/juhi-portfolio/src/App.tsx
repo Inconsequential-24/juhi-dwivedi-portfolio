@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
@@ -219,23 +219,23 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noreferrer">{children} <ArrowUpRight size={13} aria-hidden="true" /></a>;
 }
 
-type MediaLink = { label: string; href: string; platform: string };
+type MediaLink = { label: string; href: string; platform: string; previewUrl?: string };
 
 const featuredLinks: MediaLink[] = [
-  { label: 'IIT Patna CEQIP · Facebook video', href: 'https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/', platform: 'Facebook video' },
-  { label: 'Instagram · Reel', href: 'https://www.instagram.com/reels/DZUV8aKiZWY/', platform: 'Instagram reel' },
+  { label: 'IIT Patna CEQIP · Facebook video', href: 'https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/', platform: 'Facebook video', previewUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent('https://www.facebook.com/iitpatnacepqip/videos/experience-the-future-of-tech-at-iit-patna-ever-wondered-what-its-like-to-balanc/1015179270873308/')}&show_text=false&width=500` },
+  { label: 'Instagram · Reel', href: 'https://www.instagram.com/reels/DZUV8aKiZWY/', platform: 'Instagram reel', previewUrl: 'https://www.instagram.com/reel/DZUV8aKiZWY/embed' },
   { label: 'Amity University · Event feature', href: 'https://www.amity.edu/lucknow/aie/event-detail-normal.aspx?mpgid=114&pgidtrail=115&typeId=2&EventsId=15081', platform: 'Amity University' },
-  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/', platform: 'LinkedIn' },
-  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/', platform: 'LinkedIn' },
-  { label: 'Instagram · Feature', href: 'https://www.instagram.com/p/C_srgW7Il17/', platform: 'Instagram post' },
+  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7410581021261410304/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7410581021261410304/' },
+  { label: 'LinkedIn · Feature', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7033975130552758272/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:activity:7033975130552758272/' },
+  { label: 'Instagram · Feature', href: 'https://www.instagram.com/p/C_srgW7Il17/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/C_srgW7Il17/embed' },
   { label: 'Times of India · Mukta', href: 'https://timesofindia.indiatimes.com/city/allahabad/amity-students-develop-mukta-to-detect-oral-cancer/articleshow/119221255.cms', platform: 'Times of India' },
 ];
 
 const talkLinks: MediaLink[] = [
-  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/', platform: 'LinkedIn' },
-  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/Deturp2jF4A/', platform: 'Instagram post' },
-  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/DSTWGLPE_Op/', platform: 'Instagram post' },
-  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/', platform: 'LinkedIn' },
+  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:share:7383033486313660416/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7383033486313660416/' },
+  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/Deturp2jF4A/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/Deturp2jF4A/embed' },
+  { label: 'Instagram · Talk', href: 'https://www.instagram.com/p/DSTWGLPE_Op/', platform: 'Instagram post', previewUrl: 'https://www.instagram.com/p/DSTWGLPE_Op/embed' },
+  { label: 'LinkedIn · Talk', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7416118395047235584/', platform: 'LinkedIn', previewUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7416118395047235584/' },
 ];
 
 const otherLinks: MediaLink[] = [
@@ -357,6 +357,16 @@ function Volunteering() {
 }
 
 function Album() {
+  const [previewLink, setPreviewLink] = useState<MediaLink | null>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = previewDialog.current;
+    if (!dialog) return;
+    if (previewLink && !dialog.open) dialog.showModal();
+    if (!previewLink && dialog.open) dialog.close();
+  }, [previewLink]);
+
   return (
     <section className="page" data-testid="page-album">
       <PageIntro eyebrow="05 / album" title="A few moments on the record." description="Features, talks, and a few places to find me — gathered in one small collection." />
@@ -366,16 +376,61 @@ function Album() {
             <h2 className="album-group-title" id={`album-${group.title.toLowerCase()}`}>{group.title}</h2>
             <div className="album-grid">
               {group.links.map((link) => (
-                <a className="album-card" key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                <article className="album-card" key={link.href}>
                   <span className="album-card-platform">{link.platform}</span>
                   <span className="album-card-title">{link.label}</span>
-                  <span className="album-card-action">Open link <ArrowUpRight size={14} aria-hidden="true" /></span>
-                </a>
+                  <div className="album-card-actions">
+                    <button type="button" className="button secondary" onClick={() => setPreviewLink(link)}>Preview</button>
+                    <a className="button secondary" href={link.href} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  </div>
+                </article>
               ))}
             </div>
           </section>
         ))}
       </div>
+      <dialog
+        className="album-preview-dialog"
+        ref={previewDialog}
+        aria-labelledby="album-preview-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          setPreviewLink(null);
+        }}
+        onClick={(event) => {
+          if (event.target === previewDialog.current) setPreviewLink(null);
+        }}
+      >
+        {previewLink && (
+          <>
+            <div className="album-preview-header">
+              <div>
+                <span className="album-card-platform">{previewLink.platform}</span>
+                <h2 id="album-preview-title">{previewLink.label}</h2>
+              </div>
+              <button type="button" className="album-preview-close" onClick={() => setPreviewLink(null)} aria-label="Close preview">×</button>
+            </div>
+            {previewLink.previewUrl ? (
+              <iframe
+                className="album-preview-frame"
+                src={previewLink.previewUrl}
+                title={`${previewLink.label} preview`}
+                referrerPolicy="strict-origin-when-cross-origin"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <div className="album-preview-unavailable">
+                <Sparkles size={25} color="var(--accent)" aria-hidden="true" />
+                <p>This source doesn’t provide an embedded preview. Open the original to view it.</p>
+              </div>
+            )}
+            {previewLink.previewUrl && <p className="album-preview-help">If the post doesn’t load here, it may require a sign-in. Open the original to view it.</p>}
+            <a className="button primary album-preview-source" href={previewLink.href} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </>
+        )}
+      </dialog>
     </section>
   );
 }
