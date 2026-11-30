@@ -1,2 +1,3 @@
 - [External link checks](external-link-checks.md) — distinguish dead destinations from links the scanner cannot verify due to access or network limits.
 - [Portfolio illustration system](portfolio-illustration-system.md) — Keep hero owls, and slide route-edge peeks fully into view on hover.
+- [Portfolio browser checks](portfolio-browser-checks.md) — Use installed Chromium and DevTools Protocol for focused viewport regression checks without another package.

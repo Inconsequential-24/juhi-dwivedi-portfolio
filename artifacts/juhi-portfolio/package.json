@@ -9,7 +9,8 @@
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:work-links": "node scripts/check-work-links.mjs",
-    "check:hero-accessibility": "node scripts/check-hero-links-accessibility.mjs"
+    "check:hero-accessibility": "node scripts/check-hero-links-accessibility.mjs",
+    "check:home-layout": "node scripts/check-home-layout.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
