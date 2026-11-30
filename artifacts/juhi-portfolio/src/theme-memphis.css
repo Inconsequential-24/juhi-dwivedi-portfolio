@@ -1456,3 +1456,197 @@
     width: 92px;
   }
 }
+
+/* Keep the complete home introduction and footer in view on laptop-height screens. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-shell[data-theme="light"] .topbar,
+  .site-shell[data-theme="dark"] .topbar,
+  .site-shell[data-theme="pink"] .topbar {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px clamp(20px, 3vw, 32px);
+  }
+
+  .site-shell[data-theme="light"] .brand,
+  .site-shell[data-theme="dark"] .brand,
+  .site-shell[data-theme="pink"] .brand {
+    flex: 0 0 auto;
+    gap: 7px;
+  }
+
+  .site-shell[data-theme="light"] .brand-name,
+  .site-shell[data-theme="dark"] .brand-name,
+  .site-shell[data-theme="pink"] .brand-name {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .site-shell[data-theme="light"] .brand-name small,
+  .site-shell[data-theme="dark"] .brand-name small,
+  .site-shell[data-theme="pink"] .brand-name small {
+    font-size: 8px;
+  }
+
+  .site-shell[data-theme="light"] .nav,
+  .site-shell[data-theme="dark"] .nav,
+  .site-shell[data-theme="pink"] .nav {
+    order: 0;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 2px clamp(6px, .9vw, 10px);
+  }
+
+  .site-shell[data-theme="light"] .nav-link,
+  .site-shell[data-theme="dark"] .nav-link,
+  .site-shell[data-theme="pink"] .nav-link {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .site-shell[data-theme="light"] .talk-link,
+  .site-shell[data-theme="dark"] .talk-link,
+  .site-shell[data-theme="pink"] .talk-link {
+    padding: 6px 8px;
+  }
+
+  .site-shell[data-theme="light"] .utility,
+  .site-shell[data-theme="dark"] .utility,
+  .site-shell[data-theme="pink"] .utility {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .site-shell[data-theme="light"] .mode-button,
+  .site-shell[data-theme="light"] .readable-button,
+  .site-shell[data-theme="light"] .lang-select,
+  .site-shell[data-theme="dark"] .mode-button,
+  .site-shell[data-theme="dark"] .readable-button,
+  .site-shell[data-theme="dark"] .lang-select,
+  .site-shell[data-theme="pink"] .mode-button,
+  .site-shell[data-theme="pink"] .readable-button,
+  .site-shell[data-theme="pink"] .lang-select {
+    min-height: 32px;
+    padding: 6px 7px;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  .site-shell {
+    --compact-orbit-diameter: min(340px, 28vw);
+  }
+
+  .site-shell[data-theme="light"] .page.hero,
+  .site-shell[data-theme="dark"] .page.hero,
+  .site-shell[data-theme="pink"] .page.hero {
+    min-height: min(680px, calc(100svh - 128px));
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(18px, 3vw, 42px);
+    padding: 16px clamp(24px, 5vw, 72px);
+  }
+
+  .site-shell[data-theme="light"] .hero > div:first-child,
+  .site-shell[data-theme="dark"] .hero > div:first-child,
+  .site-shell[data-theme="pink"] .hero > div:first-child {
+    padding: 0;
+  }
+
+  .site-shell[data-theme="light"] .hero h1,
+  .site-shell[data-theme="dark"] .hero h1,
+  .site-shell[data-theme="pink"] .hero h1 {
+    font-size: clamp(54px, 6.4vw, 92px);
+    line-height: .98;
+    margin: 12px 0 16px;
+  }
+
+  .site-shell[data-theme="light"] .hero .lead,
+  .site-shell[data-theme="dark"] .hero .lead,
+  .site-shell[data-theme="pink"] .hero .lead {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.35;
+    margin-bottom: 18px;
+  }
+
+  .site-shell[data-theme="light"] .hero .actions,
+  .site-shell[data-theme="dark"] .hero .actions,
+  .site-shell[data-theme="pink"] .hero .actions {
+    gap: 8px;
+  }
+
+  .site-shell[data-theme="light"] .hero .button,
+  .site-shell[data-theme="dark"] .hero .button,
+  .site-shell[data-theme="pink"] .hero .button {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .site-shell[data-theme="light"] .hero .socials,
+  .site-shell[data-theme="dark"] .hero .socials,
+  .site-shell[data-theme="pink"] .hero .socials {
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 10px;
+  }
+
+  .site-shell[data-theme="light"] .hero .socials a,
+  .site-shell[data-theme="dark"] .hero .socials a,
+  .site-shell[data-theme="pink"] .hero .socials a {
+    font-size: 10px;
+  }
+
+  .site-shell[data-theme="light"] .hero-art,
+  .site-shell[data-theme="dark"] .hero-art,
+  .site-shell[data-theme="pink"] .hero-art {
+    min-height: clamp(290px, 35vw, 400px);
+  }
+
+  .site-shell[data-theme="light"] .orbit,
+  .site-shell[data-theme="dark"] .orbit,
+  .site-shell[data-theme="pink"] .orbit {
+    width: min(var(--compact-orbit-diameter), 100%);
+  }
+
+  .site-shell .star-slot.s1 { transform: rotate(6deg) translateY(calc(var(--compact-orbit-diameter) * -.50)); }
+  .site-shell .star-slot.s2 { transform: rotate(78deg) translateY(calc(var(--compact-orbit-diameter) * -.46)); }
+  .site-shell .star-slot.s3 { transform: rotate(150deg) translateY(calc(var(--compact-orbit-diameter) * -.53)); }
+  .site-shell .star-slot.s4 { transform: rotate(214deg) translateY(calc(var(--compact-orbit-diameter) * -.44)); }
+  .site-shell .star-slot.s5 { transform: rotate(292deg) translateY(calc(var(--compact-orbit-diameter) * -.49)); }
+  .site-shell .star-slot.s6 { transform: rotate(40deg) translateY(calc(var(--compact-orbit-diameter) * -.40)); }
+  .site-shell .star-slot.s7 { transform: rotate(168deg) translateY(calc(var(--compact-orbit-diameter) * -.55)); }
+  .site-shell .star-slot.s8 { transform: rotate(260deg) translateY(calc(var(--compact-orbit-diameter) * -.42));}
+
+  .site-shell .star-track .s1 i,
+  .site-shell .star-track .s5 i {
+    width: 15px;
+    height: 15px;
+  }
+
+  .site-shell[data-theme="light"] .hero-art .mascot,
+  .site-shell[data-theme="dark"] .hero-art .mascot,
+  .site-shell[data-theme="pink"] .hero-art .mascot {
+    max-width: 82%;
+    max-height: 80%;
+  }
+
+  .site-shell .hero-owl-badge {
+    width: clamp(66px, 7vw, 90px);
+  }
+
+  .site-shell .hero-flight {
+    width: clamp(48px, 4vw, 60px);
+  }
+
+  .site-shell .hero-owl-note {
+    padding: 7px 9px;
+    font-size: 8px;
+  }
+
+  .site-shell[data-theme="light"] .footer,
+  .site-shell[data-theme="dark"] .footer,
+  .site-shell[data-theme="pink"] .footer {
+    padding: 10px clamp(24px, 5vw, 72px);
+    font-size: 10px;
+  }
+}
