@@ -22,6 +22,16 @@ const workLinks = portfolioLinks.work;
 const socialLinks = portfolioLinks.profiles;
 const mediaGroups = portfolioLinks.about.mediaGroups;
 type MediaLink = (typeof mediaGroups)[number]['links'][number];
+const owlAsset = (fileName: string) =>
+  `${import.meta.env.BASE_URL}owl-post-ui-kit/${fileName}`;
+const routeOwls: Record<string, { fileName: string; pose: string }> = {
+  '/about': { fileName: 'owl-peeking-left.svg', pose: 'peek-left' },
+  '/work': { fileName: 'owl-flying.svg', pose: 'flight' },
+  '/volunteering': { fileName: 'owl-mail-mascot.svg', pose: 'mail' },
+  '/notes': { fileName: 'owl-peeking-bottom.svg', pose: 'peek-bottom' },
+  '/album': { fileName: 'owl-peeking-right.svg', pose: 'peek-right' },
+  '/contact': { fileName: 'owl-peeking-left.svg', pose: 'peek-left-contact' },
+};
 
 type Theme = 'light' | 'dark' | 'pink';
 type Language = 'en' | 'hi' | 'bn' | 'kn' | 'ta' | 'te' | 'mr';
@@ -112,6 +122,7 @@ function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const preferences = usePreferences();
   useReadingRuler(preferences.readable);
+  const routeOwl = routeOwls[location];
   const { theme, setTheme, readable, setReadable, language, setLanguage } = preferences;
   const t = (key: string) => copy[language][key] || copy.en[key] || key;
   const nextTheme: Theme = theme === 'light' ? 'dark' : theme === 'dark' ? 'pink' : 'light';
@@ -121,7 +132,9 @@ function Shell({ children }: { children: ReactNode }) {
       <div className="readable-ruler" style={{ top: 'var(--ruler-y, 40%)' }} aria-hidden="true" />
       <header className="topbar">
         <Link href="/" className="brand" data-testid="link-brand" aria-label="Juhi Dwivedi home">
-          <span className="brand-mark" aria-hidden="true">J</span>
+          <span className="brand-mark brand-owl" aria-hidden="true">
+            <img src={owlAsset('owl-flying.svg')} alt="" />
+          </span>
           <span className="brand-name">Juhi Dwivedi<small>portfolio / notebook</small></span>
         </Link>
         <nav className="nav" aria-label="Primary navigation">
@@ -149,10 +162,10 @@ function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main key={location}>{children}</main>
-      {location !== '/' && (
+      {routeOwl && (
         <img
-          className="route-monkey-peek"
-          src="/monkey-ui-kit/monkey-avatar-happy.svg"
+          className={`route-owl route-owl-${routeOwl.pose}`}
+          src={owlAsset(routeOwl.fileName)}
           alt=""
           aria-hidden="true"
         />
@@ -195,12 +208,9 @@ function Mascot() {
         </span>
         <img className="mascot" src={girlUrl} alt="" />
       </div>
-      <img
-        className="hero-monkey-badge"
-        src="/monkey-ui-kit/monkey-avatar-happy.svg"
-        alt=""
-        aria-hidden="true"
-      />
+      <img className="hero-owl-badge" src={owlAsset('owl-mail-mascot.svg')} alt="" aria-hidden="true" />
+      <img className="hero-flight" src={owlAsset('owl-flying.svg')} alt="" aria-hidden="true" />
+      <span className="hero-owl-note" aria-hidden="true">Good ideas<br />are en route</span>
     </div>
   );
 }
@@ -213,7 +223,7 @@ function Home() {
     <section className="page hero" data-testid="page-home">
       <div>
         <div className="kicker">Hello, I’m Juhi.</div>
-        <h1>I’m Juhi!</h1>
+        <h1>I’m <em><span>Juhi!</span></em></h1>
         <p className="lead">{t('intro')}</p>
         <div className="actions">
           <button type="button" className="button primary" onClick={() => setLocation('/work')} data-testid="button-home-work">See the work <ArrowUpRight size={16} /></button>
@@ -310,7 +320,7 @@ function Work() {
       <div className="work-group" data-testid="work-projects">
         <h2 className="work-group-title">Projects</h2>
         <div className="work-list">
-          <article className="work-item"><span className="work-index">01 / PDF-grounded learning · AI</span><h3>StudyBuddy</h3><p>An accessible personal study tutor that teaches, quizzes, and tracks progress using your classroom PDFs, with answers grounded in the source and verified citations back to the page.</p><WorkLinks links={workLinks.projects.studyBuddy} /></article>
+          <article className="work-item studybuddy-item"><span className="work-index">01 / PDF-grounded learning · AI</span><h3>StudyBuddy</h3><p>An accessible personal study tutor that teaches, quizzes, and tracks progress using your classroom PDFs, with answers grounded in the source and verified citations back to the page.</p><div className="studybuddy-owl-tools"><img className="studybuddy-owl-card" src={owlAsset('card-night-scholar.svg')} alt="" aria-hidden="true" /><a className="studybuddy-explore" href={workLinks.projects.studyBuddy[0].href} target="_blank" rel="noreferrer" aria-label="Explore the StudyBuddy live site"><img src={owlAsset('button-explore-sparkle.svg')} alt="" /><span aria-hidden="true">Explore</span></a></div><WorkLinks links={workLinks.projects.studyBuddy.filter((link) => link.label !== 'Live site')} /></article>
           <article className="work-item" data-testid="work-item-sushrut-samitah"><span className="work-index">02 / Flask, CNN, IoT</span><h3>Sushrut Samitah</h3><p>Electronic-stethoscope app that classifies heart sounds from PCG signals at 94% accuracy, with MFCC features and live prediction for remote monitoring. Second prize, IIIT Allahabad WIE ILS.</p><WorkLinks links={workLinks.projects.sushrutSamitah} /></article>
           <article className="work-item" data-testid="work-item-mukta"><span className="work-index">03 / Android, CNN · Times of India</span><h3>Mukta</h3><p>Oral-cancer screening app: 91% lesion-classification accuracy and 93.4% F1 on parametric analysis, tied to a patented biomarker device.</p><WorkLinks links={workLinks.projects.mukta} /></article>
         </div>
@@ -322,12 +332,24 @@ function Work() {
 function Volunteering() {
   return (
     <section className="page" data-testid="page-volunteering">
-      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me? Books and cleverness. There are more important things — friendship and bravery.” — Hermione Granger." />
-      <dl className="notebook-list">
+      <PageIntro eyebrow="03 / volunteering" title="Care is a practice." description="“Me! Books! And cleverness! There are more important things — friendship and bravery.” — Hermione Granger." />
+      <div className="notebook-list volunteering-list">
         <div className="notebook-row" data-testid="cause-0"><dt>IEEE</dt><dd><strong>Women in Engineering</strong>Led the WIE branch for women in STEM. {portfolioLinks.volunteering.ieee.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>IEEE Chair</strong>Organised drives for under-privileged children.</dd></div>
-        <div className="notebook-row" data-testid="cause-1"><dt>Mentorship</dt><dd><strong>Smart India Hackathon 2024</strong>Mentored a team that reached the Grand Finale. {portfolioLinks.volunteering.mentorship.smartIndia.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Unstop</strong>Top mentor for 180+ mentees on DSA, internships, and projects. {portfolioLinks.volunteering.mentorship.unstop.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}<strong>Peer mentor</strong>200+ juniors on careers, skills, and projects.</dd></div>
+        <article className="mentor-owl-card" data-testid="cause-1">
+          <div className="mentor-owl-copy">
+            <span className="section-kicker">Mentorship · 180+ mentees</span>
+            <h2>Good advice travels.</h2>
+            <p><strong>Smart India Hackathon 2024</strong> — mentored a team to the Grand Finale. {portfolioLinks.volunteering.mentorship.smartIndia.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}</p>
+            <p><strong>Unstop</strong> — top mentor for 180+ mentees on DSA, internships, and projects. {portfolioLinks.volunteering.mentorship.unstop.map((link) => <Ext key={link.href} href={link.href}>{link.label}</Ext>)}</p>
+            <p><strong>Peer mentor</strong> — supported 200+ juniors on careers, skills, and projects.</p>
+          </div>
+          <div className="mentor-owl-art" aria-hidden="true">
+            <img className="mentor-owl" src={owlAsset('owl-mail-mascot.svg')} alt="" />
+            <img className="mentor-progress" src={owlAsset('progress-bar-owl.svg')} alt="" />
+          </div>
+        </article>
         <div className="notebook-row" data-testid="cause-2"><dt>Community</dt><dd><strong>Grace Hopper Celebration 2025</strong>Globally selected editor and reviewer of session proposals.<strong>Amiphoria 2023 &amp; 2024</strong>Technical head. Fest site for 100K+ attendees.<strong>Open source</strong>GSSoC and SWoC 2024.</dd></div>
-      </dl>
+      </div>
       <div className="actions" style={{ marginTop: 44 }}><Link href="/contact" className="button primary" data-testid="link-volunteering-contact"><HeartHandshake size={16} /> Reach out about a cause</Link></div>
     </section>
   );
@@ -430,6 +452,7 @@ function EmptyPage() {
 function Contact() {
   const [status, setStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -442,6 +465,7 @@ function Contact() {
     };
 
     setSubmitting(true);
+    setSent(false);
     setStatus('Sending your note…');
     try {
       const result = await submitContactMessage(message);
@@ -450,6 +474,7 @@ function Contact() {
         return;
       }
       form.reset();
+      setSent(true);
       setStatus('Your note has been sent to my inbox. Thank you for writing.');
     } catch {
       setStatus('Your note couldn’t be delivered right now. Please try again shortly.');
@@ -471,10 +496,16 @@ function Contact() {
           <div className="field"><label htmlFor="email">Your email</label><input id="email" name="email" type="email" required autoComplete="email" data-testid="input-contact-email" /></div>
           <div className="field"><label htmlFor="message">A note</label><textarea id="message" name="message" required data-testid="textarea-contact-message" /></div>
           <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
-          <div className="form-status" aria-live="polite" data-testid="status-contact">{status}</div>
+          <div className={`form-status ${sent ? 'form-status-sent' : ''}`} aria-live="polite" data-testid="status-contact">
+            {sent && <img src={owlAsset('alert-owl-post.svg')} alt="" aria-hidden="true" />}
+            <span>{status}</span>
+          </div>
           <button type="submit" className="button primary" disabled={submitting} data-testid="button-submit-contact">{submitting ? 'Sending…' : 'Send message'} <Send size={15} /></button>
         </form>
       </div>
+      <a className="direct-email-card" href="mailto:juhidwivedi73@gmail.com" aria-label="Email Juhi directly at juhidwivedi73@gmail.com">
+        <img src={owlAsset('hero-banner.svg')} alt="" aria-hidden="true" />
+      </a>
       <div className="socials" aria-label="More public links" style={{ marginTop: 70 }}>
         {socialLinks.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" data-testid={`link-contact-${item.label.toLowerCase().replace(' ', '-')}`}>{item.label} <ExternalLink size={12} /></a>)}
       </div>

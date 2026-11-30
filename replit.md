@@ -6,7 +6,7 @@ A playful, accessible personal portfolio for Juhi Dwivedi, built around her real
 
 - Install dependencies with `CI=true pnpm install --frozen-lockfile` (the `CI` flag allows pnpm to replace imported `node_modules` without an interactive prompt).
 - Start the existing Replit workflow **artifacts/juhi-portfolio: web** to open the portfolio at `/` in Preview. It runs `pnpm --filter @workspace/juhi-portfolio run dev` and supplies the required `PORT` and `BASE_PATH` automatically.
-- The portfolio is frontend-only; its pages do not depend on the API server.
+- The portfolio is a Vite frontend; its contact form posts to the API server at `/api/contact`.
 - `pnpm --filter @workspace/juhi-portfolio run typecheck` — check the portfolio's TypeScript.
 - Start **artifacts/api-server: API Server** to run the Express API. Its current health endpoint is `GET /api/healthz`; check it with `curl http://localhost:80/api/healthz`. It returns `{"status":"ok"}` and does not require the database.
 - `pnpm run typecheck` — full typecheck across all packages
@@ -33,10 +33,10 @@ A playful, accessible personal portfolio for Juhi Dwivedi, built around her real
 
 ## Architecture decisions
 
-- The portfolio is frontend-only for the first build; the contact form intentionally provides a direct-email fallback instead of claiming delivery without an email service.
+- The contact form sends messages through the connected Gmail-backed API and keeps a direct-email link as a fallback.
 - Light, dark, and pink modes plus Readable mode persist in local storage and are applied before paint where possible.
 - Notes and Album are honest empty states until Juhi supplies posts or photos; no placeholder content is invented.
-- The character is CSS-rendered and client-only so the portfolio does not require a portrait asset or external image service.
+- Character artwork uses a local portrait image and local Owl Post SVG assets; the portfolio does not depend on an external image service.
 
 ## Product
 

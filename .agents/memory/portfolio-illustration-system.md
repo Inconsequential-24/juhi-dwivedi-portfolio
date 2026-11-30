@@ -3,8 +3,8 @@ name: Portfolio illustration system
 description: The recurring illustration and theme direction for Juhi's portfolio.
 ---
 
-Use the light-mode illustrative treatment as the reference in dark and pink modes. A similar monkey from the supplied UI kit should appear as a recurring companion throughout the site, not only on the homepage; it may peek from page edges. Original elements may be created if needed. Keep the bold button treatment.
+Use the light-mode illustrative treatment as the reference in dark and pink modes. The supplied Owl Post UI kit is the recurring companion system across the site, replacing the earlier monkey direction. Use its peeking owls and card/button graphics selectively. Keep the bold button treatment.
 
-**Why:** the user explicitly asked for the recurring monkey and praised the light-mode effect and buttons.
+**Why:** the user asked to replace the monkey with the supplied owl UI kit and asked to use its peeking owls throughout the site.
 
-**How to apply:** Carry the same illustration language across routes and themes, keeping the monkey clear of text, controls, and links.
+**How to apply:** Carry the same illustration language across routes and themes, keeping owl decorations clear of text, controls, and links.
