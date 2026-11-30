@@ -199,7 +199,7 @@ function Home() {
     <section className="page hero" data-testid="page-home">
       <div>
         <div className="kicker">Hello, I’m Juhi.</div>
-        <h1>Making room for <em>good</em> questions.</h1>
+        <h1>I’m Juhi!</h1>
         <p className="lead">{t('intro')}</p>
         <div className="actions">
           <button type="button" className="button primary" onClick={() => setLocation('/work')} data-testid="button-home-work">See the work <ArrowUpRight size={16} /></button>

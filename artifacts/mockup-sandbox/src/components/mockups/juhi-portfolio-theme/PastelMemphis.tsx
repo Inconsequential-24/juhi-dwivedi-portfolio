@@ -1,4 +1,5 @@
-import { ArrowUpRight, ExternalLink, Moon, Sparkles, Sun } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ExternalLink, Moon, Sun } from "lucide-react";
 import "./_group.css";
 import "./PastelMemphis.css";
 
@@ -39,8 +40,12 @@ function Mascot() {
 }
 
 export function PastelMemphis() {
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    new URLSearchParams(window.location.search).get("theme") === "dark" ? "dark" : "light",
+  );
+
   return (
-    <div className="site-shell" data-theme="light" data-language="en">
+    <div className="site-shell" data-theme={theme} data-language="en">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Juhi Dwivedi home">
           <span className="brand-mark" aria-hidden="true">J</span>
@@ -62,9 +67,14 @@ export function PastelMemphis() {
           </a>
         </nav>
         <div className="utility" aria-label="Display preferences">
-          <button type="button" className="mode-button" aria-label="Switch to dark mode">
-            <Sun size={14} aria-hidden="true" />
-            <span>light</span>
+          <button
+            type="button"
+            className="mode-button"
+            onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
+            <span>{theme}</span>
           </button>
           <button type="button" className="readable-button">Readable</button>
           <label>
@@ -79,8 +89,8 @@ export function PastelMemphis() {
       <main>
         <section className="page hero" data-testid="page-home">
           <div>
-            <div className="kicker">Hello, I’m Juhi.</div>
-            <h1>Making room for <em>good</em> questions.</h1>
+            <div className="kicker">Hello.</div>
+            <h1>I’m <em>Juhi!</em></h1>
             <p className="lead">
               Software engineer, researcher, educator, and community-minded builder.
             </p>

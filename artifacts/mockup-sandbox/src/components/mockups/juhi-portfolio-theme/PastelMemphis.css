@@ -406,3 +406,188 @@
     padding-inline: 20px;
   }
 }
+
+.site-shell[data-theme="dark"] {
+  --bg: #211f38;
+  --paper: #2d2948;
+  --ink: #fff5e6;
+  --muted: #d1cadd;
+  --accent: #f3d75e;
+  --accent-soft: #8de0cf;
+  --rule: #5a5478;
+  --wash: #37324f;
+  --focus: #ffb3cf;
+  --neo-shadow: #d17992;
+  color: #fff5e6;
+  background:
+    radial-gradient(ellipse at 93% 12%, #8065ad 0 5%, transparent 5.2%),
+    radial-gradient(ellipse at 5% 63%, #8de0cf 0 3%, transparent 3.2%),
+    var(--bg);
+}
+
+.site-shell[data-theme="dark"] .topbar {
+  border-bottom: 1.5px solid #5a5478;
+}
+
+.site-shell[data-theme="dark"] .brand-mark {
+  color: #211f38;
+  background: #f3d75e;
+  box-shadow: 3px 3px 0 #8de0cf;
+}
+
+.site-shell[data-theme="dark"] .nav-link,
+.site-shell[data-theme="dark"] .socials a {
+  color: #d1cadd;
+}
+
+.site-shell[data-theme="dark"] .nav-link.active,
+.site-shell[data-theme="dark"] .nav-link:hover,
+.site-shell[data-theme="dark"] .socials a:hover {
+  color: #fff5e6;
+}
+
+.site-shell[data-theme="dark"] .nav-link::after {
+  background: #f3d75e;
+}
+
+.site-shell[data-theme="dark"] .talk-link {
+  border: 1.5px solid #fff5e6;
+  border-radius: 6px 18px 18px 18px;
+  padding: 8px 12px;
+  color: #211f38;
+  background: #f3d75e;
+  box-shadow: 3px 3px 0 #d17992;
+  transform: rotate(1deg);
+}
+
+.site-shell[data-theme="dark"] .talk-link::after {
+  content: none;
+}
+
+.site-shell[data-theme="dark"] .mode-button,
+.site-shell[data-theme="dark"] .readable-button,
+.site-shell[data-theme="dark"] .lang-select {
+  border-color: #8de0cf;
+  border-radius: 8px 15px 15px 15px;
+  color: #fff5e6;
+  background-color: #2d2948;
+}
+
+.site-shell[data-theme="dark"] .hero .kicker {
+  color: #8de0cf;
+}
+
+.site-shell[data-theme="dark"] .hero .kicker::before {
+  color: #211f38;
+  background: #f3d75e;
+}
+
+.site-shell[data-theme="dark"] .hero h1 {
+  color: #fff5e6;
+}
+
+.site-shell[data-theme="dark"] .hero h1 em {
+  color: #f3d75e;
+}
+
+.site-shell[data-theme="dark"] .hero h1 em::after {
+  background: #8de0cf;
+}
+
+.site-shell[data-theme="dark"] .lead {
+  color: #d1cadd;
+}
+
+.site-shell[data-theme="dark"] .button {
+  border-color: #fff5e6;
+  border-radius: 7px 19px 19px 19px;
+  box-shadow: 3px 3px 0 #d17992;
+}
+
+.site-shell[data-theme="dark"] .button.primary {
+  color: #211f38;
+  background: #f3d75e;
+}
+
+.site-shell[data-theme="dark"] .button.secondary {
+  color: #fff5e6;
+  background: #2d2948;
+  box-shadow: 3px 3px 0 #8de0cf;
+}
+
+.site-shell[data-theme="dark"] .socials {
+  border-top: 1px dashed #5a5478;
+}
+
+.site-shell[data-theme="dark"] .orbit {
+  border: 1.5px solid #fff5e6;
+  border-radius: 46% 54% 43% 57% / 53% 42% 58% 47%;
+  background: #d9f1e8;
+  box-shadow: 10px 12px 0 #d17992;
+  transform: rotate(3deg);
+}
+
+.site-shell[data-theme="dark"] .orbit::before {
+  background: #f5d8d4;
+}
+
+.site-shell[data-theme="dark"] .orbit::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 19%;
+  border: 1.5px dashed #211f38;
+  border-radius: 50%;
+  opacity: .7;
+}
+
+.site-shell[data-theme="dark"] .orbit .ring-a,
+.site-shell[data-theme="dark"] .orbit .ring-b {
+  inset: -7%;
+  border: 1px solid #fff5e6;
+  border-radius: 42% 58% 48% 52%;
+  background: transparent;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+  animation: none;
+}
+
+.site-shell[data-theme="dark"] .orbit .ring-b {
+  inset: -12%;
+  border-style: dashed;
+  border-color: #8de0cf;
+}
+
+.site-shell[data-theme="dark"] .orbit .ring-c {
+  border: 0;
+  background:
+    linear-gradient(#176e68, #176e68) center / 2px 24px no-repeat,
+    linear-gradient(90deg, #176e68, #176e68) center / 24px 2px no-repeat;
+  animation: none;
+}
+
+.site-shell[data-theme="dark"] .star-track,
+.site-shell[data-theme="dark"] .star-slot i {
+  animation: none;
+}
+
+.site-shell[data-theme="dark"] .star-slot i {
+  background: #c6473c;
+  filter: none;
+}
+
+.site-shell[data-theme="dark"] .hero-art .mascot {
+  filter: drop-shadow(5px 7px 0 rgb(33 31 56 / 20%));
+}
+
+.site-shell[data-theme="dark"] .footer {
+  border-top: 1px dashed #5a5478;
+  color: #d1cadd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell[data-theme="dark"] .hero-art .mascot {
+    animation: none;
+  }
+}
