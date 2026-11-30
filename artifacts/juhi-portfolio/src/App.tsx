@@ -16,6 +16,7 @@ import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
 import portfolioLinks from '@/data/work-links.json';
 import '@/index.css';
+import '@/theme-memphis.css';
 
 const workLinks = portfolioLinks.work;
 const socialLinks = portfolioLinks.profiles;
