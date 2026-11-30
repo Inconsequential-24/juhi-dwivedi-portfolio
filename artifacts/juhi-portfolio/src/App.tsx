@@ -198,7 +198,7 @@ function Home() {
   return (
     <section className="page hero" data-testid="page-home">
       <div>
-        <div className="kicker">Hello, I’m Juhi.</div>
+        <div className="kicker">Hello, .</div>
         <h1>I’m Juhi!</h1>
         <p className="lead">{t('intro')}</p>
         <div className="actions">
