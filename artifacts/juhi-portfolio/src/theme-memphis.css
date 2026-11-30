@@ -903,8 +903,61 @@
   .site-shell[data-theme="light"] .page.hero,
   .site-shell[data-theme="dark"] .page.hero,
   .site-shell[data-theme="pink"] .page.hero {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: clamp(20px, 3vw, 36px);
+    padding: clamp(32px, 4vw, 48px) clamp(28px, 5vw, 64px) 44px;
+  }
+
+  .site-shell[data-theme="light"] .hero h1,
+  .site-shell[data-theme="dark"] .hero h1,
+  .site-shell[data-theme="pink"] .hero h1 {
+    font-size: clamp(64px, 8vw, 88px);
+    line-height: .96;
+    margin-top: 20px;
+    margin-bottom: 22px;
+  }
+
+  .site-shell[data-theme="light"] .hero .lead,
+  .site-shell[data-theme="dark"] .hero .lead,
+  .site-shell[data-theme="pink"] .hero .lead {
+    max-width: 440px;
+    font-size: clamp(17px, 1.8vw, 20px);
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  .site-shell[data-theme="light"] .hero .socials,
+  .site-shell[data-theme="dark"] .hero .socials,
+  .site-shell[data-theme="pink"] .hero .socials {
+    gap: 14px;
+    margin-top: clamp(24px, 3vw, 32px);
+  }
+
+  .site-shell[data-theme="light"] .hero-art,
+  .site-shell[data-theme="dark"] .hero-art,
+  .site-shell[data-theme="pink"] .hero-art {
+    min-height: clamp(390px, 42vw, 460px);
+  }
+
+  .site-shell[data-theme="light"] .orbit,
+  .site-shell[data-theme="dark"] .orbit,
+  .site-shell[data-theme="pink"] .orbit {
+    width: min(390px, 100%);
+  }
+
+  .site-shell[data-theme="light"] .hero-art .mascot,
+  .site-shell[data-theme="dark"] .hero-art .mascot,
+  .site-shell[data-theme="pink"] .hero-art .mascot {
+    max-width: 84%;
+    max-height: 84%;
+  }
+
+  .site-shell .hero-owl-badge {
+    width: clamp(84px, 9vw, 110px);
+  }
+
+  .site-shell .hero-flight {
+    width: clamp(52px, 5vw, 64px);
   }
 }
 
@@ -914,22 +967,23 @@
   .site-shell[data-theme="pink"] .page.hero {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding: 48px 24px 54px;
+    gap: 8px;
+    padding: 40px 24px 48px;
   }
 
   .site-shell[data-theme="light"] .hero-art,
   .site-shell[data-theme="dark"] .hero-art,
   .site-shell[data-theme="pink"] .hero-art {
-    min-height: min(96vw, 460px);
-    width: min(100%, 500px);
-    margin: 12px auto 0;
+    min-height: min(84vw, 420px);
+    width: min(100%, 460px);
+    margin: 8px auto 0;
+    transform: none;
   }
 
   .site-shell[data-theme="light"] .orbit,
   .site-shell[data-theme="dark"] .orbit,
   .site-shell[data-theme="pink"] .orbit {
-    width: min(430px, 88vw);
+    width: min(380px, 88vw);
   }
 }
 
@@ -937,7 +991,8 @@
   .site-shell[data-theme="light"] .hero-art,
   .site-shell[data-theme="dark"] .hero-art,
   .site-shell[data-theme="pink"] .hero-art {
-    min-height: 340px;
+    min-height: min(86vw, 340px);
+    margin-top: 4px;
   }
 }
 
