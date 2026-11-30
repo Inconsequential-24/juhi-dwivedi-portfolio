@@ -193,7 +193,6 @@ function Mascot() {
       <div className="orbit" aria-hidden="true">
         <span className="ring ring-a" />
         <span className="ring ring-b" />
-        <span className="ring ring-c" />
         <span className="star-track">
           <span className="star-slot s1"><i /></span>
           <span className="star-slot s2"><i /></span>
@@ -208,8 +207,8 @@ function Mascot() {
         </span>
         <img className="mascot" src={girlUrl} alt="" />
       </div>
-      <img className="hero-owl-badge" src={owlAsset('owl-mail-mascot.svg')} alt="" aria-hidden="true" />
-      <img className="hero-flight" src={owlAsset('owl-flying.svg')} alt="" aria-hidden="true" />
+      <img className="hero-owl-badge" src={owlAsset('owl-peeking-left.svg')} alt="" aria-hidden="true" />
+      <img className="hero-flight" src={owlAsset('owl-peeking-right.svg')} alt="" aria-hidden="true" />
       <span className="hero-owl-note" aria-hidden="true">Good ideas<br />are en route</span>
     </div>
   );
