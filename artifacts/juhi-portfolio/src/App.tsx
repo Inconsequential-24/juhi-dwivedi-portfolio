@@ -502,10 +502,10 @@ function Contact() {
           </div>
           <button type="submit" className="button primary" disabled={submitting} data-testid="button-submit-contact">{submitting ? 'Sending…' : 'Send message'} <Send size={15} /></button>
         </form>
+        <a className="direct-email-card" href="mailto:juhidwivedi73@gmail.com" aria-label="Email Juhi directly at juhidwivedi73@gmail.com">
+          <img src={owlAsset('hero-banner.svg')} alt="" aria-hidden="true" />
+        </a>
       </div>
-      <a className="direct-email-card" href="mailto:juhidwivedi73@gmail.com" aria-label="Email Juhi directly at juhidwivedi73@gmail.com">
-        <img src={owlAsset('hero-banner.svg')} alt="" aria-hidden="true" />
-      </a>
       <div className="socials" aria-label="More public links" style={{ marginTop: 70 }}>
         {socialLinks.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" data-testid={`link-contact-${item.label.toLowerCase().replace(' ', '-')}`}>{item.label} <ExternalLink size={12} /></a>)}
       </div>

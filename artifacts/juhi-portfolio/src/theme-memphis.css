@@ -1241,10 +1241,16 @@
   height: auto;
 }
 
+.site-shell .contact-grid {
+  row-gap: clamp(24px, 4vw, 52px);
+}
+
 .site-shell .direct-email-card {
   display: block;
-  width: min(620px, 100%);
-  margin: 28px 0 0 auto;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+  margin: 0;
   border-radius: 20px;
   transition: transform .22s ease;
 }
@@ -1383,7 +1389,7 @@
 
   .site-shell .direct-email-card {
     width: 100%;
-    margin-top: 18px;
+    margin-top: 0;
   }
 
   .site-shell .form-status-sent img {
