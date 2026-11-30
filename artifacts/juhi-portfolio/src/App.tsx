@@ -26,8 +26,8 @@ const owlAsset = (fileName: string) =>
   `${import.meta.env.BASE_URL}owl-post-ui-kit/${fileName}`;
 const routeOwls: Record<string, { fileName: string; pose: string }> = {
   '/about': { fileName: 'owl-peeking-left.svg', pose: 'peek-left' },
-  '/work': { fileName: 'owl-flying.svg', pose: 'flight' },
-  '/volunteering': { fileName: 'owl-mail-mascot.svg', pose: 'mail' },
+  '/work': { fileName: 'owl-peeking-right.svg', pose: 'peek-right' },
+  '/volunteering': { fileName: 'owl-peeking-right.svg', pose: 'peek-right' },
   '/notes': { fileName: 'owl-peeking-bottom.svg', pose: 'peek-bottom' },
   '/album': { fileName: 'owl-peeking-right.svg', pose: 'peek-right' },
   '/contact': { fileName: 'owl-peeking-left.svg', pose: 'peek-left-contact' },
@@ -207,8 +207,8 @@ function Mascot() {
         </span>
         <img className="mascot" src={girlUrl} alt="" />
       </div>
-      <img className="hero-owl-badge" src={owlAsset('owl-peeking-left.svg')} alt="" aria-hidden="true" />
-      <img className="hero-flight" src={owlAsset('owl-peeking-right.svg')} alt="" aria-hidden="true" />
+      <img className="hero-owl-badge" src={owlAsset('owl-mail-mascot.svg')} alt="" aria-hidden="true" />
+      <img className="hero-flight" src={owlAsset('owl-flying.svg')} alt="" aria-hidden="true" />
       <span className="hero-owl-note" aria-hidden="true">Good ideas<br />are en route</span>
     </div>
   );

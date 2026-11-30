@@ -1058,9 +1058,9 @@
 .site-shell .hero-owl-badge {
   position: absolute;
   z-index: 4;
-  left: -6%;
-  bottom: 7%;
-  width: clamp(110px, 13vw, 150px);
+  left: 1%;
+  bottom: -1%;
+  width: clamp(96px, 12vw, 144px);
   filter: drop-shadow(4px 5px 0 rgb(22 38 54 / 18%));
   animation: owl-drift 5.8s ease-in-out infinite;
 }
@@ -1068,9 +1068,9 @@
 .site-shell .hero-flight {
   position: absolute;
   z-index: 4;
-  top: 9%;
-  right: -6%;
-  width: clamp(110px, 13vw, 150px);
+  top: 7%;
+  right: 3%;
+  width: clamp(58px, 7vw, 84px);
   animation: owl-drift 4.4s ease-in-out infinite reverse;
 }
 
@@ -1110,20 +1110,6 @@
   bottom: 32px;
   width: clamp(82px, 9vw, 118px);
   transform: rotate(4deg);
-}
-
-.site-shell .route-owl-flight {
-  top: 43%;
-  right: 24px;
-  width: clamp(58px, 7vw, 84px);
-  animation: owl-drift 4.8s ease-in-out infinite;
-}
-
-.site-shell .route-owl-mail {
-  top: 48%;
-  right: 4px;
-  width: clamp(72px, 8vw, 98px);
-  animation: owl-drift 5.6s ease-in-out infinite;
 }
 
 .site-shell .route-owl-peek-bottom {
@@ -1285,9 +1271,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-shell .hero-owl-badge,
-  .site-shell .hero-flight,
-  .site-shell .route-owl-flight,
-  .site-shell .route-owl-mail {
+  .site-shell .hero-flight {
     animation: none;
   }
 }
@@ -1309,15 +1293,15 @@
 
 @media (max-width: 560px) {
   .site-shell .hero-owl-badge {
-    left: -8px;
+    left: 0;
     bottom: 0;
-    width: 120px;
+    width: 96px;
   }
 
   .site-shell .hero-flight {
     top: 4%;
-    right: -10px;
-    width: 106px;
+    right: 1%;
+    width: 54px;
   }
 
   .site-shell .hero-owl-note {
@@ -1341,18 +1325,6 @@
     right: -44px;
     bottom: 16px;
     width: 78px;
-  }
-
-  .site-shell .route-owl-flight {
-    top: 48%;
-    right: 7px;
-    width: 58px;
-  }
-
-  .site-shell .route-owl-mail {
-    top: 49%;
-    right: -6px;
-    width: 74px;
   }
 
   .site-shell .route-owl-peek-bottom {
