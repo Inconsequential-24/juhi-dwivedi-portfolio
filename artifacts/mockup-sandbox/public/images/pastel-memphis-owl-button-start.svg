@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 72" width="212" height="72" fill="none">
+  <defs><filter id="b3" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2740" flood-opacity="0.12"/>
+    </filter></defs>
+  <rect x="12" y="10" width="180" height="50" rx="25" fill="#A42336" filter="url(#b3)"/>
+  <text x="102" y="42" text-anchor="middle" font-family="'Nunito', system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">START</text>
+  
+</svg>

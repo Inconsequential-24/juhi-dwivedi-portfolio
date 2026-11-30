@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" fill="none">
+  <defs><filter id="hb_sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F2740" flood-opacity="0.1"/>
+    </filter>
+    <radialGradient id="hb_head" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F7FAFD"/>
+      <stop offset="100%" stop-color="#DCE6F0"/>
+    </radialGradient>
+    <radialGradient id="hb_eye" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#243D54"/>
+      <stop offset="48%" stop-color="#0E1F2E"/>
+      <stop offset="100%" stop-color="#07111A"/>
+    </radialGradient>
+    <linearGradient id="hb_env" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9D8BC"/>
+      <stop offset="100%" stop-color="#EAB890"/>
+    </linearGradient>
+    <radialGradient id="hb_wax" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#9E7156"/>
+      <stop offset="65%" stop-color="#78503A"/>
+      <stop offset="100%" stop-color="#523525"/>
+    </radialGradient></defs>
+  <rect x="18" y="14" width="604" height="274" rx="28" fill="#FFFFFF" filter="url(#hb_sh)"/>
+  <!-- Hero Owl on Left -->
+  
+    <g transform="translate(48,42) scale(1.15)">
+      <ellipse cx="88" cy="172" rx="48" ry="8" fill="#0F2740" opacity="0.18"/>
+      <!-- Claws -->
+      <g transform="translate(61, 158)">
+        <path d="M 6 4 C 0 5, -2 12, 4 14 C 8 15, 11 12, 11 8 Z" fill="#8794A0" stroke="#162636" stroke-width="2.4"/>
+        <path d="M 12 3 C 9 9, 10 15, 16 15 C 21 15, 22 9, 19 4 Z" fill="#8794A0" stroke="#162636" stroke-width="2.4"/>
+      </g>
+      <g transform="translate(95, 158)">
+        <path d="M 6 4 C 2 9, 3 15, 8 15 C 14 15, 15 9, 12 3 Z" fill="#8794A0" stroke="#162636" stroke-width="2.4"/>
+        <path d="M 14 8 C 14 12, 17 15, 21 14 C 27 12, 25 5, 19 4 Z" fill="#8794A0" stroke="#162636" stroke-width="2.4"/>
+      </g>
+      <!-- Body & Wings -->
+      <path d="M 46 88 C 36 106, 38 142, 58 158 C 72 167, 108 167, 122 158 C 140 144, 144 106, 134 88 Z"
+            fill="url(#hb_head)" stroke="#162636" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 126 92 C 142 106, 148 134, 140 156 C 134 162, 124 156, 120 146 C 118 156, 110 162, 104 155"
+            fill="#FFFFFF" stroke="#162636" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 134 98 C 142 114, 144 134, 138 151 C 134 148, 132 136, 130 120 Z" fill="#C3D1DE" opacity="0.6"/>
+      <path d="M 46 96 C 36 112, 36 136, 46 150" fill="#E3EBF2" stroke="#162636" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Round Snowy Head -->
+      <g transform="translate(33, 14) scale(1.04)">
+        <path d="M 48 16 C 47 9, 53 7, 57 14 C 60 10, 65 11, 64 17
+                 C 84 20, 98 37, 97 58 C 96 79, 80 91, 55 91
+                 C 30 91, 14 79, 13 58 C 12 37, 27 19, 48 16 Z"
+              fill="url(#hb_head)" stroke="#162636" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M 67 19 C 85 23, 95 39, 94.5 58 C 94 74, 83 84, 67 88
+                 C 79 81, 86 70, 86.5 55 C 87 39, 80 26, 67 19 Z"
+              fill="#C3D1DE" opacity="0.6"/>
+        <!-- Big Glossy Eyes -->
+        <ellipse cx="38" cy="59" rx="11.5" ry="12.5" fill="url(#hb_eye)" stroke="#162636" stroke-width="1.5"/>
+        <circle cx="34.2" cy="54.2" r="4.1" fill="#FFFFFF"/>
+        <circle cx="41.8" cy="63.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+        <ellipse cx="72" cy="59" rx="11.5" ry="12.5" fill="url(#hb_eye)" stroke="#162636" stroke-width="1.5"/>
+        <circle cx="68.2" cy="54.2" r="4.1" fill="#FFFFFF"/>
+        <circle cx="75.8" cy="63.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+      </g>
+
+      <!-- Envelope -->
+      <g transform="translate(42, 95)">
+        <path d="M 8 2 C 34 -1, 62 -1, 88 2 C 92 3, 94 7, 94 12 C 95 28, 93 44, 90 54 C 89 58, 85 60, 80 60 C 56 62, 36 62, 12 60 C 7 59, 4 56, 3 51 C 1 38, 1 24, 2 10 C 3 5, 5 3, 8 2 Z"
+              fill="url(#hb_env)" stroke="#162636" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M 6 6 Q 48 44, 90 6" fill="none" stroke="#162636" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Wax Seal -->
+        <path d="M 48 25 C 57 24, 63 31, 62 39 C 61 48, 53 52, 46 51 C 38 50, 34 44, 35 36 C 36 28, 41 26, 48 25 Z"
+              fill="url(#hb_wax)" stroke="#162636" stroke-width="2.4"/>
+        <circle cx="48.5" cy="38.5" r="9.2" fill="none" stroke="#523525" stroke-width="1.4" opacity="0.8"/>
+        <path d="M 44 43 C 44 37, 46 33, 48 33 C 49 33, 47 42, 49 42 C 51 42, 53 35, 54 35 C 54 38, 52 43, 55 43"
+              fill="none" stroke="#162636" stroke-width="1.9" stroke-linecap="round"/>
+      </g>
+
+      <!-- Beak overlapping envelope top -->
+      <g transform="translate(33, 14) scale(1.04)">
+        <path d="M 55 61 C 59.5 61, 61.5 65.5, 59.5 69.5 C 58 72.5, 56.2 74, 55 74.5
+                 C 53.8 74, 52 72.5, 50.5 69.5 C 48.5 65.5, 50.5 61, 55 61 Z"
+              fill="#6B7B8A" stroke="#162636" stroke-width="2.3" stroke-linejoin="round"/>
+        <ellipse cx="53.8" cy="64.8" rx="2" ry="1.3" fill="#98A7B5" opacity="0.8"/>
+      </g>
+    </g>
+  <!-- Right Headline & Gold CTA -->
+  <text x="292" y="114" font-family="'Fredoka', 'Quicksand', system-ui, sans-serif" font-size="40" font-weight="800" fill="#0F2740">Send Magical</text>
+  <text x="292" y="160" font-family="'Fredoka', 'Quicksand', system-ui, sans-serif" font-size="40" font-weight="800" fill="#0F2740">Owl Post!</text>
+  <rect x="292" y="186" width="174" height="50" rx="25" fill="#F2BE49"/>
+  <text x="379" y="217" text-anchor="middle" font-family="'Nunito', system-ui, sans-serif" font-size="19" font-weight="800" fill="#0F2740">Send now</text>
+</svg>
