@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowUpRight,
-  BookOpen,
   ExternalLink,
   HeartHandshake,
   Mail,
@@ -433,16 +432,33 @@ function Album() {
   );
 }
 
-function EmptyPage() {
+const notes = [
+  {
+    title: 'Navigating the Nexus: AI Integration in Technical Creative Writing',
+    href: 'https://medium.com/@dwivedijuhi01/navigating-the-nexus-ai-integration-in-technical-creative-writing-7d38a5282a0',
+    meta: 'Medium',
+  },
+  {
+    title: 'There Is a Wisdom of the Head and a Wisdom of the Heart',
+    href: 'https://medium.com/@dwivedijuhi01/there-is-a-wisdom-of-the-head-and-a-wisdom-of-the-heart-a6045e7b0511',
+    meta: 'Written in 2018 · Medium',
+  },
+];
+
+function Notes() {
   return (
     <section className="page" data-testid="page-notes">
-      <PageIntro eyebrow="04 / notes" title="Quiet, for now." description="A future home for markdown notes, when there are notes to share." />
-      <div className="empty-state">
-        <div className="empty-state-content">
-          <BookOpen size={30} color="var(--accent)" aria-hidden="true" />
-          <h2>No notes yet.</h2>
-          <p>This space stays empty until Juhi writes something public.</p>
-        </div>
+      <PageIntro eyebrow="04 / notes" title="Ideas worth keeping." description="Articles and reflections published on Medium." />
+      <div className="album-grid notes-grid">
+        {notes.map((note) => (
+          <article className="album-card note-card" key={note.href}>
+            <span className="album-card-platform">{note.meta}</span>
+            <h2 className="album-card-title">{note.title}</h2>
+            <a className="album-card-action" href={note.href} target="_blank" rel="noreferrer">
+              Read on Medium <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -520,7 +536,7 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/work" component={Work} />
         <Route path="/volunteering" component={Volunteering} />
-        <Route path="/notes" component={EmptyPage} />
+        <Route path="/notes" component={Notes} />
         <Route path="/album" component={Album} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />

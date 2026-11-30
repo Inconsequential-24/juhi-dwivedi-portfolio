@@ -665,6 +665,10 @@
   padding: 22px;
 }
 
+.site-shell .note-card .album-card-title {
+  margin: 0;
+}
+
 .site-shell .album-preview-dialog {
   border: 2px solid var(--ink);
   border-radius: 5px 20px 6px 14px;
