@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  
+    <g transform="translate(0,4) scale(1.0)">
+      <!-- Left Ear -->
+      <circle cx="15" cy="52" r="12" fill="#8C4724" stroke="#3A1F12" stroke-width="3.2"/>
+      <circle cx="15.5" cy="52" r="7" fill="#F7C59F" stroke="#3A1F12" stroke-width="2.2"/>
+      <path d="M 13 49 Q 17 52 13.5 55" fill="none" stroke="#3A1F12" stroke-width="2" stroke-linecap="round"/>
+      <!-- Right Ear -->
+      <circle cx="85" cy="52" r="12" fill="#8C4724" stroke="#3A1F12" stroke-width="3.2"/>
+      <circle cx="84.5" cy="52" r="7" fill="#F7C59F" stroke="#3A1F12" stroke-width="2.2"/>
+      <path d="M 87 49 Q 83 52 86.5 55" fill="none" stroke="#3A1F12" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Head Base + Cute Tuft -->
+      <path d="M 46 18 C 48 11, 55 11, 54 18 C 58 13, 64 16, 60 22
+               C 75 26, 84 39, 83 56 C 82 74, 69 85, 50 85
+               C 31 85, 18 74, 17 56 C 16 39, 27 24, 46 18 Z"
+            fill="#8C4724" stroke="#3A1F12" stroke-width="3.2" stroke-linejoin="round"/>
+
+      <!-- Subtle forehead shine -->
+      <ellipse cx="43" cy="26" rx="4.5" ry="2" transform="rotate(-15 43 26)" fill="#A85B32" opacity="0.65"/>
+
+      <!-- Heart-shaped Peach Face Mask -->
+      <path d="M 50 38
+               C 44 30, 27 32, 26 48
+               C 25 56, 29 61, 27 66
+               C 26 76, 36 82, 50 82
+               C 64 82, 74 76, 73 66
+               C 71 61, 75 56, 74 48
+               C 73 32, 56 30, 50 38 Z"
+            fill="#F7C59F" stroke="#3A1F12" stroke-width="2.6" stroke-linejoin="round"/>
+
+      
+        <!-- Big expressive eyes -->
+        <ellipse cx="39" cy="50" rx="6.2" ry="7" fill="#3A1F12"/>
+        <circle cx="37" cy="47.5" r="2.3" fill="#FFFFFF"/>
+        <circle cx="41.5" cy="52" r="1.1" fill="#FFFFFF"/>
+        <ellipse cx="61" cy="50" rx="6.2" ry="7" fill="#3A1F12"/>
+        <circle cx="59" cy="47.5" r="2.3" fill="#FFFFFF"/>
+        <circle cx="63.5" cy="52" r="1.1" fill="#FFFFFF"/>
+        <!-- Eyebrows -->
+        <path d="M 34 39.5 Q 39 37 43 39" fill="none" stroke="#3A1F12" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 57 39 Q 61 37 66 39.5" fill="none" stroke="#3A1F12" stroke-width="2.4" stroke-linecap="round"/>
+        
+
+      <!-- Rosy Cheeks -->
+      <ellipse cx="32" cy="60.5" rx="4.8" ry="2.8" fill="#F48374" opacity="0.75"/>
+      <ellipse cx="68" cy="60.5" rx="4.8" ry="2.8" fill="#F48374" opacity="0.75"/>
+
+      <!-- Cute Nose -->
+      <path d="M 46.5 57.5 Q 50 55 53.5 57.5 Q 51.5 60.5 50 59.5 Q 48.5 60.5 46.5 57.5 Z"
+            fill="#6E3519"/>
+
+      <!-- Open Cheerful Smile -->
+      <path d="M 39 63.5 Q 50 68.5 61 63.5 C 60.5 73.5, 55.5 76.5, 50 76.5 C 44.5 76.5, 39.5 73.5, 39 63.5 Z"
+            fill="#3A1F12" stroke="#3A1F12" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Tongue -->
+      <path d="M 43.5 72.5 Q 50 69 56.5 72.5 Q 53.5 75.8 50 75.8 Q 46.5 75.8 43.5 72.5 Z"
+            fill="#F26D6D"/>
+    </g>
+    
+</svg>

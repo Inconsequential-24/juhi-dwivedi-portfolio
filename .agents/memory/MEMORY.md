@@ -1,1 +1,2 @@
 - [External link checks](external-link-checks.md) — distinguish dead destinations from links the scanner cannot verify due to access or network limits.
+- [Portfolio illustration system](portfolio-illustration-system.md) — Carry the light-mode look into every theme and use the monkey as a recurring companion.

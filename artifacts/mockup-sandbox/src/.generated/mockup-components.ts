@@ -2,5 +2,8 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/juhi-portfolio-theme/Current.tsx": () => import("../components/mockups/juhi-portfolio-theme/Current.tsx"),
-  "./components/mockups/juhi-portfolio-theme/PastelMemphis.tsx": () => import("../components/mockups/juhi-portfolio-theme/PastelMemphis.tsx")
+  "./components/mockups/juhi-portfolio-theme/LeafAccent.tsx": () => import("../components/mockups/juhi-portfolio-theme/LeafAccent.tsx"),
+  "./components/mockups/juhi-portfolio-theme/MonkeySidekick.tsx": () => import("../components/mockups/juhi-portfolio-theme/MonkeySidekick.tsx"),
+  "./components/mockups/juhi-portfolio-theme/PastelMemphis.tsx": () => import("../components/mockups/juhi-portfolio-theme/PastelMemphis.tsx"),
+  "./components/mockups/juhi-portfolio-theme/PortraitScale.tsx": () => import("../components/mockups/juhi-portfolio-theme/PortraitScale.tsx")
 };

@@ -591,3 +591,54 @@
     animation: none;
   }
 }
+
+/* Let the greeting own the poster-like composition without crowding the mascot. */
+.site-shell[data-theme="light"] .page.hero,
+.site-shell[data-theme="dark"] .page.hero {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.site-shell[data-theme="light"] .hero h1,
+.site-shell[data-theme="dark"] .hero h1 {
+  max-width: 760px;
+  margin: 22px 0 28px -7px;
+  font-size: clamp(82px, 10.5vw, 150px);
+  line-height: .84;
+  letter-spacing: -.08em;
+}
+
+.site-shell[data-theme="light"] .hero h1 em,
+.site-shell[data-theme="dark"] .hero h1 em {
+  display: inline-block;
+  transform: rotate(-3deg) scale(1.035);
+  transform-origin: center bottom;
+}
+
+.site-shell[data-theme="light"] .hero-strapline,
+.site-shell[data-theme="dark"] .hero-strapline {
+  font-size: clamp(18px, 1.9vw, 23px);
+}
+
+@media (max-width: 760px) {
+  .site-shell[data-theme="light"] .page.hero,
+  .site-shell[data-theme="dark"] .page.hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .site-shell[data-theme="light"] .hero h1,
+  .site-shell[data-theme="dark"] .hero h1 {
+    max-width: 100%;
+    margin: 20px 0 26px -4px;
+    font-size: clamp(72px, 16vw, 98px);
+    line-height: .86;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-shell[data-theme="light"] .hero h1,
+  .site-shell[data-theme="dark"] .hero h1 {
+    font-size: clamp(68px, 15.5vw, 82px);
+  }
+}

@@ -149,6 +149,14 @@ function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main key={location}>{children}</main>
+      {location !== '/' && (
+        <img
+          className="route-monkey-peek"
+          src="/monkey-ui-kit/monkey-avatar-happy.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      )}
       <footer className="footer">
         <span>Juhi Dwivedi — a small, living notebook.</span>
         <span>Built with care, kept honest.</span>
@@ -187,6 +195,12 @@ function Mascot() {
         </span>
         <img className="mascot" src={girlUrl} alt="" />
       </div>
+      <img
+        className="hero-monkey-badge"
+        src="/monkey-ui-kit/monkey-avatar-happy.svg"
+        alt=""
+        aria-hidden="true"
+      />
     </div>
   );
 }
@@ -198,7 +212,7 @@ function Home() {
   return (
     <section className="page hero" data-testid="page-home">
       <div>
-        <div className="kicker">Hello, .</div>
+        <div className="kicker">Hello, I’m Juhi.</div>
         <h1>I’m Juhi!</h1>
         <p className="lead">{t('intro')}</p>
         <div className="actions">
