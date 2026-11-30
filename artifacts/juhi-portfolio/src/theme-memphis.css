@@ -1093,8 +1093,14 @@
   position: fixed;
   z-index: 6;
   max-height: 180px;
-  pointer-events: none;
+  pointer-events: auto;
   filter: drop-shadow(3px 4px 0 rgb(22 38 54 / 16%));
+  transition:
+    left .38s cubic-bezier(.2, .75, .25, 1),
+    right .38s cubic-bezier(.2, .75, .25, 1),
+    bottom .38s cubic-bezier(.2, .75, .25, 1),
+    transform .38s cubic-bezier(.2, .75, .25, 1),
+    filter .25s ease;
 }
 
 .site-shell .route-owl-peek-left,
@@ -1112,10 +1118,29 @@
   transform: rotate(4deg);
 }
 
+.site-shell .route-owl-peek-left:hover,
+.site-shell .route-owl-peek-left-contact:hover {
+  left: 8px;
+  transform: rotate(-1deg) scale(1.04);
+  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+}
+
+.site-shell .route-owl-peek-right:hover {
+  right: 8px;
+  transform: rotate(1deg) scale(1.04);
+  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+}
+
 .site-shell .route-owl-peek-bottom {
   right: clamp(72px, 13vw, 180px);
   bottom: -32px;
   width: clamp(132px, 15vw, 180px);
+}
+
+.site-shell .route-owl-peek-bottom:hover {
+  bottom: 8px;
+  transform: scale(1.04);
+  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
 }
 
 .site-shell .studybuddy-owl-tools {
@@ -1274,6 +1299,10 @@
   .site-shell .hero-flight {
     animation: none;
   }
+
+  .site-shell .route-owl {
+    transition: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1292,6 +1321,10 @@
 }
 
 @media (max-width: 560px) {
+  .site-shell .route-owl {
+    pointer-events: none;
+  }
+
   .site-shell .hero-owl-badge {
     left: 0;
     bottom: 0;

@@ -1,2 +1,2 @@
 - [External link checks](external-link-checks.md) — distinguish dead destinations from links the scanner cannot verify due to access or network limits.
-- [Portfolio illustration system](portfolio-illustration-system.md) — Keep mail/flying owls in the home hero and use peeking SVGs for route-edge accents.
+- [Portfolio illustration system](portfolio-illustration-system.md) — Keep hero owls, and slide route-edge peeks fully into view on hover.
