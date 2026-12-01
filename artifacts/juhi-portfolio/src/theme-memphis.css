@@ -1672,6 +1672,10 @@
 }
 
 /* Give the homepage introduction room to breathe without crowding the first screen. */
+.site-shell .hero-greeting {
+  margin-bottom: 12px;
+}
+
 .site-shell[data-theme="light"] .hero .hero-name,
 .site-shell[data-theme="dark"] .hero .hero-name,
 .site-shell[data-theme="pink"] .hero .hero-name {

@@ -54,13 +54,13 @@ const languages: { value: Language; label: string }[] = [
 ];
 
 const copy: Record<Language, Record<string, string>> = {
-  en: { home: 'Home', about: 'About', work: 'Work', volunteering: 'Volunteering', notes: 'Notes', album: 'Album', contact: 'Contact', talk: 'Let’s talk', intro: 'Software engineer, researcher, educator, and community-minded builder.' },
-  hi: { home: 'होम', about: 'परिचय', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोट्स', album: 'एल्बम', contact: 'संपर्क', talk: 'बात करें', intro: 'सॉफ्टवेयर इंजीनियर, शोधकर्ता, शिक्षिका और समुदाय के लिए काम करने वाली बिल्डर।' },
-  bn: { home: 'হোম', about: 'পরিচিতি', work: 'কাজ', volunteering: 'স্বেচ্ছাসেবা', notes: 'নোটস', album: 'অ্যালবাম', contact: 'যোগাযোগ', talk: 'কথা বলি', intro: 'সফটওয়্যার ইঞ্জিনিয়ার, গবেষক, শিক্ষিকা এবং সম্প্রদায়ের জন্য কাজ করা নির্মাতা।' },
-  kn: { home: 'ಹೋಮ್', about: 'ನನ್ನ ಬಗ್ಗೆ', work: 'ಕೆಲಸ', volunteering: 'ಸ್ವಯಂಸೇವೆ', notes: 'ಟಿಪ್ಪಣಿಗಳು', album: 'ಆಲ್ಬಮ್', contact: 'ಸಂಪರ್ಕ', talk: 'ಮಾತನಾಡೋಣ', intro: 'ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್, ಸಂಶೋಧಕಿ, ಶಿಕ್ಷಕಿ ಮತ್ತು ಸಮುದಾಯಮುಖಿ ಬಿಲ್ಡರ್.' },
-  ta: { home: 'முகப்பு', about: 'என்னைப் பற்றி', work: 'பணி', volunteering: 'தன்னார்வம்', notes: 'குறிப்புகள்', album: 'ஆல்பம்', contact: 'தொடர்பு', talk: 'பேசலாம்', intro: 'மென்பொருள் பொறியாளர், ஆராய்ச்சியாளர், கல்வியாளர் மற்றும் சமூகத்தை நினைக்கும் உருவாக்குநர்.' },
-  te: { home: 'హోమ్', about: 'నా గురించి', work: 'పని', volunteering: 'స్వచ్ఛంద సేవ', notes: 'నోట్స్', album: 'ఆల్బమ్', contact: 'సంప్రదింపు', talk: 'మాట్లాడుదాం', intro: 'సాఫ్ట్‌వేర్ ఇంజనీర్, పరిశోధకురాలు, విద్యావేత్త మరియు సమాజాన్ని పట్టించుకునే బిల్డర్.' },
-  mr: { home: 'मुख्यपृष्ठ', about: 'माझ्याबद्दल', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोंदी', album: 'अल्बम', contact: 'संपर्क', talk: 'बोलूया', intro: 'सॉफ्टवेअर अभियंता, संशोधक, शिक्षिका आणि समुदायाची काळजी घेणारी बिल्डर.' },
+  en: { home: 'Home', about: 'About', work: 'Work', volunteering: 'Volunteering', notes: 'Notes', album: 'Album', contact: 'Contact', talk: 'Let’s talk', intro: 'Software engineer, researcher, educator, and community-minded builder.', greeting: 'Hello, fellow curious human.' },
+  hi: { home: 'होम', about: 'परिचय', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोट्स', album: 'एल्बम', contact: 'संपर्क', talk: 'बात करें', intro: 'सॉफ्टवेयर इंजीनियर, शोधकर्ता, शिक्षिका और समुदाय के लिए काम करने वाली बिल्डर।', greeting: 'नमस्ते, जिज्ञासु साथी।' },
+  bn: { home: 'হোম', about: 'পরিচিতি', work: 'কাজ', volunteering: 'স্বেচ্ছাসেবা', notes: 'নোটস', album: 'অ্যালবাম', contact: 'যোগাযোগ', talk: 'কথা বলি', intro: 'সফটওয়্যার ইঞ্জিনিয়ার, গবেষক, শিক্ষিকা এবং সম্প্রদায়ের জন্য কাজ করা নির্মাতা।', greeting: 'হ্যালো, কৌতূহলী বন্ধু।' },
+  kn: { home: 'ಹೋಮ್', about: 'ನನ್ನ ಬಗ್ಗೆ', work: 'ಕೆಲಸ', volunteering: 'ಸ್ವಯಂಸೇವೆ', notes: 'ಟಿಪ್ಪಣಿಗಳು', album: 'ಆಲ್ಬಮ್', contact: 'ಸಂಪರ್ಕ', talk: 'ಮಾತನಾಡೋಣ', intro: 'ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್, ಸಂಶೋಧಕಿ, ಶಿಕ್ಷಕಿ ಮತ್ತು ಸಮುದಾಯಮುಖಿ ಬಿಲ್ಡರ್.', greeting: 'ನಮಸ್ಕಾರ, ಕುತೂಹಲದ ಸ್ನೇಹಿತ.' },
+  ta: { home: 'முகப்பு', about: 'என்னைப் பற்றி', work: 'பணி', volunteering: 'தன்னார்வம்', notes: 'குறிப்புகள்', album: 'ஆல்பம்', contact: 'தொடர்பு', talk: 'பேசலாம்', intro: 'மென்பொருள் பொறியாளர், ஆராய்ச்சியாளர், கல்வியாளர் மற்றும் சமூகத்தை நினைக்கும் உருவாக்குநர்.', greeting: 'வணக்கம், ஆர்வமுள்ள நண்பரே.' },
+  te: { home: 'హోమ్', about: 'నా గురించి', work: 'పని', volunteering: 'స్వచ్ఛంద సేవ', notes: 'నోట్స్', album: 'ఆల్బమ్', contact: 'సంప్రదింపు', talk: 'మాట్లాడుదాం', intro: 'సాఫ్ట్‌వేర్ ఇంజనీర్, పరిశోధకురాలు, విద్యావేత్త మరియు సమాజాన్ని పట్టించుకునే బిల్డర్.', greeting: 'నమస్కారం, ఆసక్తిగల మిత్రమా.' },
+  mr: { home: 'मुख्यपृष्ठ', about: 'माझ्याबद्दल', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोंदी', album: 'अल्बम', contact: 'संपर्क', talk: 'बोलूया', intro: 'सॉफ्टवेअर अभियंता, संशोधक, शिक्षिका आणि समुदायाची काळजी घेणारी बिल्डर.', greeting: 'नमस्कार, जिज्ञासू मित्रा.' },
 };
 
 const navItems = [
@@ -221,6 +221,7 @@ function Home() {
   return (
     <section className="page hero" data-testid="page-home">
       <div className="hero-copy">
+        <div className="kicker hero-greeting">{t('greeting')}</div>
         <h1 className="hero-name"><span className="hero-name-intro">I’m</span><em><span>Juhi!</span></em></h1>
         <p className="lead">{t('intro')}</p>
         <div className="actions">

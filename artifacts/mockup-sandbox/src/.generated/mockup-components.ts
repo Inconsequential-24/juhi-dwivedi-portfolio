@@ -3,6 +3,11 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/juhi-home-hero-refine/Current.tsx": () => import("../components/mockups/juhi-home-hero-refine/Current.tsx"),
   "./components/mockups/juhi-home-hero-refine/Refined.tsx": () => import("../components/mockups/juhi-home-hero-refine/Refined.tsx"),
+  "./components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/Current.tsx": () => import("../components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/Current.tsx"),
+  "./components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/JuhiPortfolioThemeCopy0GXlNqg6.tsx": () => import("../components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/JuhiPortfolioThemeCopy0GXlNqg6.tsx"),
+  "./components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/LeafAccent.tsx": () => import("../components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/LeafAccent.tsx"),
+  "./components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/MonkeySidekick.tsx": () => import("../components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/MonkeySidekick.tsx"),
+  "./components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/PortraitScale.tsx": () => import("../components/mockups/juhi-portfolio-theme-copy-0GXlNqg6/PortraitScale.tsx"),
   "./components/mockups/juhi-portfolio-theme/Current.tsx": () => import("../components/mockups/juhi-portfolio-theme/Current.tsx"),
   "./components/mockups/juhi-portfolio-theme/LeafAccent.tsx": () => import("../components/mockups/juhi-portfolio-theme/LeafAccent.tsx"),
   "./components/mockups/juhi-portfolio-theme/MonkeySidekick.tsx": () => import("../components/mockups/juhi-portfolio-theme/MonkeySidekick.tsx"),
