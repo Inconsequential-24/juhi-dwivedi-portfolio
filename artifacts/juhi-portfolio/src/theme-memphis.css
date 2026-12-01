@@ -1873,8 +1873,10 @@
   margin: 44px auto 0;
 }
 
-.site-shell .cv-request-contact {
-  margin-top: 24px;
+@media (min-width: 761px) {
+  .site-shell .direct-email-card {
+    display: none;
+  }
 }
 
 .site-shell .cv-request h2 {
@@ -1933,11 +1935,6 @@
 
   .site-shell .cv-request-about {
     margin-top: 30px;
-  }
-
-  .site-shell .cv-request-contact {
-    margin-top: 22px;
-    padding: 18px;
   }
 
   .site-shell .cv-request-form .button {

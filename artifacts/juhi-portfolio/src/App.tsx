@@ -597,7 +597,6 @@ function Contact() {
           <Mail size={28} color="var(--accent)" aria-hidden="true" />
           <h2>Good questions welcome.</h2>
           <p>Send a note, a question, or a spellbinding idea. I’ll read it in my inbox.</p>
-          <CvRequestForm className="cv-request-contact" />
         </div>
         <form className="form" onSubmit={onSubmit} aria-label="Contact form">
           <div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" required autoComplete="name" data-testid="input-contact-name" /></div>
