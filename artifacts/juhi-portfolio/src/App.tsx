@@ -159,7 +159,7 @@ function Shell({ children }: { children: ReactNode }) {
         </Link>
         <nav className="nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={`nav-link ${location === item.href ? 'active' : ''}`} data-testid={`link-nav-${item.key}`}>
+            <Link key={item.href} href={item.href} className={`nav-link ${location === item.href ? 'active' : ''}`} aria-current={location === item.href ? 'page' : undefined} data-testid={`link-nav-${item.key}`}>
               {t(item.key)}
             </Link>
           ))}

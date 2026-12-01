@@ -16,12 +16,13 @@ if (!chromiumPath) {
 }
 
 const routes = [
-  { path: '/about', page: 'page-about' },
-  { path: '/work', page: 'page-work' },
-  { path: '/volunteering', page: 'page-volunteering' },
-  { path: '/notes', page: 'page-notes' },
-  { path: '/album', page: 'page-album' },
-  { path: '/contact', page: 'page-contact' },
+  { path: '/', page: 'page-home', navKey: 'home' },
+  { path: '/about', page: 'page-about', navKey: 'about' },
+  { path: '/work', page: 'page-work', navKey: 'work' },
+  { path: '/volunteering', page: 'page-volunteering', navKey: 'volunteering' },
+  { path: '/notes', page: 'page-notes', navKey: 'notes' },
+  { path: '/album', page: 'page-album', navKey: 'album' },
+  { path: '/contact', page: 'page-contact', navKey: 'contact' },
 ];
 const themes = ['light', 'dark', 'pink'];
 const viewports = [
@@ -36,6 +37,7 @@ const tabbableSelector = [
   'select:not([disabled])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
+const navigationOnly = process.argv.includes('--navigation-only');
 
 function getFreePort() {
   return new Promise((resolve, reject) => {
@@ -175,6 +177,26 @@ async function pressKey(key, keyCode, modifiers = 0) {
   await delay(35);
 }
 
+async function auditCurrentPageNavigation(route) {
+  const navigationCurrentState = await devtools.evaluate(`(() => [...document.querySelectorAll('.nav [data-testid^="link-nav-"]')]
+    .map((link) => ({
+      testId: link.dataset.testid,
+      ariaCurrent: link.getAttribute('aria-current'),
+    })))()`);
+  const currentNavigationLinks = navigationCurrentState.filter((link) => link.ariaCurrent === 'page');
+  const expectedCurrentLink = `link-nav-${route.navKey}`;
+  if (currentNavigationLinks.length !== 1 || currentNavigationLinks[0].testId !== expectedCurrentLink) {
+    reportFailure(
+      `${route.path} navigation`,
+      `Expected only ${expectedCurrentLink} to expose aria-current="page"; found ${currentNavigationLinks.map((link) => link.testId).join(', ') || 'none'}.`,
+    );
+  } else if (navigationCurrentState.some((link) => link.testId !== expectedCurrentLink && link.ariaCurrent !== null)) {
+    reportFailure(`${route.path} navigation`, 'A navigation link other than the current route claims a current-page state.');
+  } else {
+    console.log(`PASS ${route.path} navigation: only ${expectedCurrentLink} exposes aria-current="page".`);
+  }
+}
+
 async function auditRoute(route, theme, viewport) {
   await devtools.send('Emulation.setDeviceMetricsOverride', {
     width: viewport.width,
@@ -184,6 +206,7 @@ async function auditRoute(route, theme, viewport) {
   });
   await devtools.send('Page.navigate', { url: `${baseUrl}${route.path.slice(1)}` });
   await waitForPage(route.page);
+  await auditCurrentPageNavigation(route);
   await devtools.evaluate('document.fonts.ready');
   await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
   await devtools.evaluate(`document.querySelector('.site-shell').dataset.theme = '${theme}'`);
@@ -495,18 +518,26 @@ try {
   }
   await devtools.evaluate("localStorage.setItem('juhi-readable', 'false')");
 
-  for (const viewport of viewports) {
+  if (navigationOnly) {
     for (const route of routes) {
-      for (const theme of themes) {
-        await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
-        await auditRoute(route, theme, viewport);
+      await devtools.send('Page.navigate', { url: `${baseUrl}${route.path.slice(1)}` });
+      await waitForPage(route.page);
+      await auditCurrentPageNavigation(route);
+    }
+  } else {
+    for (const viewport of viewports) {
+      for (const route of routes) {
+        for (const theme of themes) {
+          await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
+          await auditRoute(route, theme, viewport);
+        }
       }
     }
-  }
 
-  for (const theme of themes) {
-    await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
-    await auditAlbumPreview(theme);
+    for (const theme of themes) {
+      await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
+      await auditAlbumPreview(theme);
+    }
   }
 } finally {
   devtools?.close();
