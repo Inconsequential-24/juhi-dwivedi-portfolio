@@ -14,6 +14,7 @@ import { submitContactMessage, type ContactMessageInput } from '@workspace/api-c
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
 import portfolioLinks from '@/data/work-links.json';
+import { updatePageMetadata } from '@/lib/seo';
 import '@/index.css';
 import '@/theme-memphis.css';
 
@@ -530,6 +531,11 @@ function Contact() {
 }
 
 function Router() {
+  const [location] = useLocation();
+  useEffect(() => {
+    updatePageMetadata(location);
+  }, [location]);
+
   return (
     <Shell>
       <Switch>

@@ -1,0 +1,20 @@
+# Juhi Dwivedi
+
+> Personal portfolio of Juhi Dwivedi, a software engineer, researcher, educator, and community-minded builder.
+
+This site presents Juhi's background, selected work, volunteering and mentorship, writing, portfolio album, and contact options.
+
+## Site sections
+
+- [Home](https://juhidwivedi.in/): Portfolio overview and introduction.
+- [About](https://juhidwivedi.in/about): Education, research, publications, recognition, and technical toolkit.
+- [Work](https://juhidwivedi.in/work): Professional experience and selected software, AI, and research projects.
+- [Volunteering](https://juhidwivedi.in/volunteering): Mentorship, STEM education, and community work.
+- [Notes](https://juhidwivedi.in/notes): Articles and reflections published on Medium.
+- [Album](https://juhidwivedi.in/album): Selected portfolio media.
+- [Contact](https://juhidwivedi.in/contact): Contact form and public profile links.
+
+## Selected writing
+
+- [Navigating the Nexus: AI Integration in Technical Creative Writing](https://medium.com/@dwivedijuhi01/navigating-the-nexus-ai-integration-in-technical-creative-writing-7d38a5282a0)
+- [There Is a Wisdom of the Head and a Wisdom of the Heart](https://medium.com/@dwivedijuhi01/there-is-a-wisdom-of-the-head-and-a-wisdom-of-the-heart-a6045e7b0511) — written in 2018.
