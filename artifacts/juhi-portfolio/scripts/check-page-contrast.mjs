@@ -16,6 +16,7 @@ if (!chromiumPath) {
 }
 
 const routes = [
+  { path: '/', page: 'page-home' },
   { path: '/about', page: 'page-about' },
   { path: '/work', page: 'page-work' },
   { path: '/volunteering', page: 'page-volunteering' },
@@ -231,7 +232,7 @@ async function auditPage(route, theme, extraContext = '') {
     }
     const controls = [];
     const candidates = [
-      ...document.querySelectorAll('.topbar button, .topbar select, .topbar a.button, [data-testid="${route.page}"] ${controlSelector}, dialog[open] ${controlSelector}'),
+      ...document.querySelectorAll('.topbar button, .topbar select, .topbar a.button, .topbar .talk-link, [data-testid="${route.page}"] ${controlSelector}, dialog[open] ${controlSelector}'),
     ].filter((element, index, items) => items.indexOf(element) === index && visible(element));
     for (const element of candidates) {
       const style = getComputedStyle(element);

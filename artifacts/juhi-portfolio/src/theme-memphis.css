@@ -159,7 +159,7 @@
 
 .site-shell[data-theme="light"] .hero h1 em {
   position: relative;
-  color: #c6473c;
+  color: var(--owl-headline);
   font-family: "Syne", sans-serif;
   font-weight: 800;
   letter-spacing: -.085em;
