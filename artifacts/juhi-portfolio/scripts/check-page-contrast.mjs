@@ -222,13 +222,18 @@ async function auditPage(route, theme, extraContext = '') {
         .filter(Boolean)
         .join(' ');
       if (!directText) continue;
-      const foreground = parseColor(getComputedStyle(element).color);
+      const style = getComputedStyle(element);
+      const foreground = parseColor(style.color);
       const background = backgroundAt(element);
       if (!foreground) continue;
       textChecked += 1;
       const ratio = contrast(foreground, background);
-      if (ratio < 4.5) {
-        text.push({ element: describe(element), sample: directText.slice(0, 60), ratio });
+      const fontSize = parseFloat(style.fontSize);
+      const fontWeight = Number.parseInt(style.fontWeight, 10) || 400;
+      const isLargeText = fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700);
+      const requiredRatio = isLargeText ? 3 : 4.5;
+      if (ratio < requiredRatio) {
+        text.push({ element: describe(element), sample: directText.slice(0, 60), ratio, requiredRatio });
       }
     }
     const controls = [];
@@ -267,7 +272,7 @@ async function auditPage(route, theme, extraContext = '') {
   const context = `${route.path} ${theme}${extraContext}`;
   if (results.textChecked === 0) reportFailure(context, 'No visible text samples were available to inspect.');
   for (const item of results.textFailures) {
-    reportFailure(context, `${item.element} text "${item.sample}" is ${item.ratio.toFixed(2)}:1; needs 4.5:1.`);
+    reportFailure(context, `${item.element} text "${item.sample}" is ${item.ratio.toFixed(2)}:1; needs ${item.requiredRatio}:1.`);
   }
   for (const item of results.controlFailures) {
     reportFailure(context, `${item.element} ${item.tag} boundary is ${item.ratio.toFixed(2)}:1; needs 3:1.`);
@@ -396,4 +401,4 @@ try {
 }
 
 if (failed) process.exit(1);
-console.log('All portfolio page text meets 4.5:1 and control boundaries meet 3:1 in every theme.');
+console.log('All portfolio page text meets size-based WCAG AA contrast and control boundaries meet 3:1 in every theme.');
