@@ -123,9 +123,14 @@ function Shell({ children }: { children: ReactNode }) {
   const preferences = usePreferences();
   useReadingRuler(preferences.readable);
   const routeOwl = routeOwls[location];
+  const [routeOwlOpen, setRouteOwlOpen] = useState(false);
   const { theme, setTheme, readable, setReadable, language, setLanguage } = preferences;
   const t = (key: string) => copy[language][key] || copy.en[key] || key;
   const nextTheme: Theme = theme === 'light' ? 'dark' : theme === 'dark' ? 'pink' : 'light';
+
+  useEffect(() => {
+    setRouteOwlOpen(false);
+  }, [location]);
 
   return (
     <div className="site-shell" data-theme={theme} data-language={language}>
@@ -178,12 +183,15 @@ function Shell({ children }: { children: ReactNode }) {
       </header>
       <main id="main-content" key={location} tabIndex={-1}>{children}</main>
       {routeOwl && (
-        <img
-          className={`route-owl route-owl-${routeOwl.pose}`}
-          src={owlAsset(routeOwl.fileName)}
-          alt=""
-          aria-hidden="true"
-        />
+        <button
+          type="button"
+          className={`route-owl route-owl-${routeOwl.pose}${routeOwlOpen ? ' is-open' : ''}`}
+          aria-label={routeOwlOpen ? 'Hide page owl' : 'Reveal page owl'}
+          aria-expanded={routeOwlOpen}
+          onClick={() => setRouteOwlOpen((open) => !open)}
+        >
+          <img src={owlAsset(routeOwl.fileName)} alt="" aria-hidden="true" />
+        </button>
       )}
       <footer className="footer">
         <span>Juhi Dwivedi — a small, living notebook.</span>

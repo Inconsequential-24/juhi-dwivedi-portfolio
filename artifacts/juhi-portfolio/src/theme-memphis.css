@@ -1165,7 +1165,13 @@
   position: fixed;
   z-index: 6;
   max-height: 180px;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
   pointer-events: auto;
+  cursor: pointer;
   filter: drop-shadow(3px 4px 0 rgb(22 38 54 / 16%));
   transition:
     left .38s cubic-bezier(.2, .75, .25, 1),
@@ -1173,6 +1179,12 @@
     bottom .38s cubic-bezier(.2, .75, .25, 1),
     transform .38s cubic-bezier(.2, .75, .25, 1),
     filter .25s ease;
+}
+
+.site-shell .route-owl img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .site-shell .route-owl-peek-left,
@@ -1190,29 +1202,50 @@
   transform: rotate(4deg);
 }
 
-.site-shell .route-owl-peek-left:hover,
-.site-shell .route-owl-peek-left-contact:hover {
-  left: 8px;
-  transform: rotate(-1deg) scale(1.04);
-  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
-}
-
-.site-shell .route-owl-peek-right:hover {
-  right: 8px;
-  transform: rotate(1deg) scale(1.04);
-  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
-}
-
 .site-shell .route-owl-peek-bottom {
   right: clamp(72px, 13vw, 180px);
   bottom: -32px;
   width: clamp(132px, 15vw, 180px);
 }
 
-.site-shell .route-owl-peek-bottom:hover {
+.site-shell .route-owl-peek-left.is-open,
+.site-shell .route-owl-peek-left-contact.is-open {
+  left: 8px;
+  transform: rotate(-1deg) scale(1.04);
+  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+}
+
+.site-shell .route-owl-peek-right.is-open {
+  right: 8px;
+  transform: rotate(1deg) scale(1.04);
+  filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+}
+
+.site-shell .route-owl-peek-bottom.is-open {
   bottom: 8px;
   transform: scale(1.04);
   filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-shell .route-owl-peek-left:hover,
+  .site-shell .route-owl-peek-left-contact:hover {
+    left: 8px;
+    transform: rotate(-1deg) scale(1.04);
+    filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+  }
+
+  .site-shell .route-owl-peek-right:hover {
+    right: 8px;
+    transform: rotate(1deg) scale(1.04);
+    filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+  }
+
+  .site-shell .route-owl-peek-bottom:hover {
+    bottom: 8px;
+    transform: scale(1.04);
+    filter: drop-shadow(4px 6px 0 rgb(22 38 54 / 22%));
+  }
 }
 
 .site-shell .studybuddy-owl-tools {
@@ -1397,10 +1430,6 @@
 }
 
 @media (max-width: 560px) {
-  .site-shell .route-owl {
-    pointer-events: none;
-  }
-
   .site-shell .hero-owl-badge {
     left: 0;
     bottom: 0;
@@ -1428,25 +1457,22 @@
     padding: 7px 8px;
   }
 
-  .site-shell .route-owl-peek-left {
+  .site-shell .route-owl-peek-left,
+  .site-shell .route-owl-peek-left-contact {
     left: -44px;
     bottom: 16px;
-    width: 78px;
-  }
-
-  .site-shell .route-owl-peek-left-contact {
-    display: none;
+    width: 88px;
   }
 
   .site-shell .route-owl-peek-right {
     right: -44px;
     bottom: 16px;
-    width: 78px;
+    width: 88px;
   }
 
   .site-shell .route-owl-peek-bottom {
     right: 18%;
-    bottom: -28px;
+    bottom: -16px;
     width: 136px;
   }
 
