@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:work-links": "node scripts/check-work-links.mjs",
     "check:hero-accessibility": "node scripts/check-hero-links-accessibility.mjs",
+    "check:keyboard-focus": "node scripts/check-keyboard-focus.mjs",
     "check:home-layout": "node scripts/check-home-layout.mjs"
   },
   "devDependencies": {

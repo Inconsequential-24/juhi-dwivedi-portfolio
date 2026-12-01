@@ -1767,3 +1767,25 @@
     margin-top: 46px;
   }
 }
+@media (max-width: 560px) {
+  .site-shell .hero-question-note {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .site-shell .hero-question-mark {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Keep keyboard focus visible even when a control has a field-specific reset. */
+.site-shell :is(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.site-shell .field :is(input, textarea):focus-visible {
+  box-shadow: 0 0 0 2px var(--bg), 4px 4px 0 var(--focus);
+}
