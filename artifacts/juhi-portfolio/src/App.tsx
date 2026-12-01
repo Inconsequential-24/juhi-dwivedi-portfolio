@@ -129,6 +129,21 @@ function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="site-shell" data-theme={theme} data-language={language}>
+      <a
+        className="skip-link"
+        href="#main-content"
+        data-testid="link-skip-content"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById('main-content');
+          if (!main) return;
+          window.history.replaceState(null, '', '#main-content');
+          main.focus({ preventScroll: true });
+          main.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }}
+      >
+        Skip to main content
+      </a>
       <div className="readable-ruler" style={{ top: 'var(--ruler-y, 40%)' }} aria-hidden="true" />
       <header className="topbar">
         <Link href="/" className="brand" data-testid="link-brand" aria-label="Juhi Dwivedi home">
@@ -161,7 +176,7 @@ function Shell({ children }: { children: ReactNode }) {
           </label>
         </div>
       </header>
-      <main key={location}>{children}</main>
+      <main id="main-content" key={location} tabIndex={-1}>{children}</main>
       {routeOwl && (
         <img
           className={`route-owl route-owl-${routeOwl.pose}`}

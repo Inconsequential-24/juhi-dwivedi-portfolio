@@ -188,6 +188,50 @@ async function auditRoute(route, theme, viewport) {
   await devtools.evaluate(`localStorage.setItem('juhi-theme', '${theme}')`);
   await devtools.evaluate(`document.querySelector('.site-shell').dataset.theme = '${theme}'`);
 
+  await devtools.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)');
+  await pressKey('Tab', 9);
+  const firstStop = await devtools.evaluate(`(() => {
+    const element = document.activeElement;
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      testId: element.dataset.testid,
+      text: element.textContent.trim(),
+      visible: rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight
+        && style.visibility !== 'hidden' && style.display !== 'none',
+    };
+  })()`);
+  if (firstStop.testId !== 'link-skip-content') {
+    reportFailure(`${route.path} ${theme} ${viewport.name}`, 'The first Tab stop is not the skip-to-content link.');
+  } else if (!firstStop.visible) {
+    reportFailure(`${route.path} ${theme} ${viewport.name}`, 'The skip link is not visible when focused.');
+  }
+  await pressKey('Enter', 13);
+  const skipResult = await devtools.evaluate(`(() => {
+    const main = document.querySelector('#main-content');
+    const rect = main.getBoundingClientRect();
+    return {
+      focused: document.activeElement === main,
+      top: rect.top,
+      bottom: rect.bottom,
+      inViewport: rect.height > 0 && rect.top < innerHeight && rect.bottom > 0,
+      contentTop: main.firstElementChild?.getBoundingClientRect().top ?? null,
+    };
+  })()`);
+  if (!skipResult.focused) {
+    reportFailure(`${route.path} ${theme} ${viewport.name}`, 'Activating the skip link did not move focus to main content.');
+  }
+  if (!skipResult.inViewport) {
+    reportFailure(`${route.path} ${theme} ${viewport.name}`, 'Activating the skip link did not bring main content into view.');
+  }
+  if (skipResult.contentTop !== null && skipResult.contentTop >= -2 && skipResult.contentTop < viewport.height) {
+    console.log(`PASS ${route.path} ${theme} ${viewport.name}: skip link is first, visible, and moves focus and view to main content.`);
+  } else {
+    reportFailure(`${route.path} ${theme} ${viewport.name}`, 'Activating the skip link did not bring the page content to the start of the viewport.');
+  }
+  await devtools.send('Page.navigate', { url: `${baseUrl}${route.path.slice(1)}` });
+  await waitForPage(route.page);
+
   const expected = await devtools.evaluate(`(() => {
     const visible = (element) => {
       const style = getComputedStyle(element);

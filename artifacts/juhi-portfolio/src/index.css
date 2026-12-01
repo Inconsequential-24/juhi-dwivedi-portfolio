@@ -69,3 +69,25 @@
     min-height:44px;
   }
 }
+
+.skip-link{
+  position:fixed;
+  z-index:30;
+  top:12px;
+  left:clamp(12px,4vw,40px);
+  transform:translateY(calc(-100% - 16px));
+  padding:10px 16px;
+  border:2px solid var(--accent);
+  border-radius:999px;
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 4px 16px #0003;
+}
+.skip-link:focus{
+  transform:translateY(0);
+}
+main:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:6px;
+}
