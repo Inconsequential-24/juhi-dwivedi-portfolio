@@ -65,20 +65,6 @@
     }
   ],
   "about": {
-    "education": [
-      {
-        "label": "Transcript",
-        "href": "https://drive.google.com/file/d/1UhjAAM_-qwxNlo89VUGU_MR3wcUlo-1H/view?usp=sharing"
-      },
-      {
-        "label": "Degree",
-        "href": "https://drive.google.com/file/d/14aE1-qCYXZeENILnoe8xNRYtIUCQNdWM/view?usp=sharing"
-      },
-      {
-        "label": "Marksheet",
-        "href": "https://drive.google.com/file/d/1LYgqqrMIMB_OZNR-z2tbsBs72xDCnUFN/view?usp=sharing"
-      }
-    ],
     "research": [
       {
         "label": "Reshaping the Pathology: An AI Perspective — Taylor & Francis",

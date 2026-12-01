@@ -40,3 +40,27 @@ export const SubmitContactMessageBody = zod.object({
 export const SubmitContactMessageResponse = zod.object({
   "sent": zod.boolean()
 })
+
+
+/**
+ * @summary Send a CV request notification to Juhi
+ */
+export const submitCvRequestBodyEmailMax = 254;
+
+export const submitCvRequestBodyReasonMax = 2000;
+
+export const submitCvRequestBodyWebsiteMax = 200;
+
+
+
+export const SubmitCvRequestBody = zod.object({
+  "email": zod.string().email().max(submitCvRequestBodyEmailMax),
+  "reason": zod.string().max(submitCvRequestBodyReasonMax).optional(),
+  "website": zod.string().max(submitCvRequestBodyWebsiteMax).optional()
+})
+
+export const SubmitCvRequestResponse = zod.object({
+  "sent": zod.boolean()
+})
+
+

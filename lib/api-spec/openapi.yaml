@@ -62,6 +62,42 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /cv-request:
+    post:
+      operationId: submitCvRequest
+      tags: [contact]
+      summary: Send a CV request notification to Juhi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CvRequestInput"
+      responses:
+        "200":
+          description: CV request notification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CvRequestResponse"
+        "400":
+          description: Invalid CV request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many CV requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Email delivery failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -94,6 +130,28 @@ components:
         - email
         - message
     ContactMessageResponse:
+      type: object
+      properties:
+        sent:
+          type: boolean
+      required:
+        - sent
+    CvRequestInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        reason:
+          type: string
+          maxLength: 2000
+        website:
+          type: string
+          maxLength: 200
+      required:
+        - email
+    CvRequestResponse:
       type: object
       properties:
         sent:

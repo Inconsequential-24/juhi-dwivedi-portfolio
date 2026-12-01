@@ -23,6 +23,8 @@ import type {
   ApiError,
   ContactMessageInput,
   ContactMessageResponse,
+  CvRequestInput,
+  CvRequestResponse,
   HealthStatus
 } from './api.schemas';
 
@@ -218,3 +220,92 @@ export const useSubmitContactMessage = <TError = ErrorType<ApiError>,
       > => {
       return useMutation(getSubmitContactMessageMutationOptions(options));
     }
+
+export const getSubmitCvRequestUrl = () => {
+
+
+
+
+  return `/api/cv-request`
+}
+
+/**
+ * @summary Send a CV request notification to Juhi
+ */
+export const submitCvRequest = async (cvRequestInput: CvRequestInput, options?: Parameters<typeof customFetch>[1]): Promise<CvRequestResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<CvRequestResponse>(getSubmitCvRequestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(cvRequestInput)
+  }
+);}
+
+
+
+
+
+export const getSubmitCvRequestMutationKey = () => ['submitCvRequest'] as const;
+
+export const getSubmitCvRequestMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitCvRequest>>, TError,SubmitCvRequestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitCvRequest>>, TError,SubmitCvRequestMutationVariables, TContext> => {
+
+const mutationKey = getSubmitCvRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitCvRequest>>, SubmitCvRequestMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitCvRequest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitCvRequestMutationResult = NonNullable<Awaited<ReturnType<typeof submitCvRequest>>>
+    export type SubmitCvRequestMutationBody = BodyType<CvRequestInput>
+    export type SubmitCvRequestMutationError = ErrorType<ApiError>
+    export type SubmitCvRequestMutationVariables = {data: BodyType<CvRequestInput>}
+
+    /**
+ * @summary Send a CV request notification to Juhi
+ */
+export const useSubmitCvRequest = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitCvRequest>>, TError,SubmitCvRequestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof submitCvRequest>>,
+        TError,
+        SubmitCvRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitCvRequestMutationOptions(options));
+    }
+

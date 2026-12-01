@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowUpRight,
   ExternalLink,
@@ -10,7 +10,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import { submitContactMessage, type ContactMessageInput } from '@workspace/api-client-react';
+import { submitContactMessage, submitCvRequest, type ContactMessageInput, type CvRequestInput } from '@workspace/api-client-react';
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
 import portfolioLinks from '@/data/work-links.json';
@@ -276,9 +276,9 @@ function About() {
         </div>
         <dl className="notebook-list">
           <div className="notebook-row"><dt>Education</dt><dd>
-            <strong>M.Tech. CS&amp;E, IIT Patna</strong>9.70 CGPA · 2025–27 · <Ext href={portfolioLinks.about.education[0].href}>{portfolioLinks.about.education[0].label}</Ext>
-            <strong>B.Tech. CS&amp;E (Hons. AI &amp; ML), Amity University UP</strong>9.38 CGPA · 2021–2025 · <Ext href={portfolioLinks.about.education[1].href}>{portfolioLinks.about.education[1].label}</Ext>
-            <strong>Senior Secondary (PCBM), CBSE</strong>94% · 2019 · <Ext href={portfolioLinks.about.education[2].href}>{portfolioLinks.about.education[2].label}</Ext>
+            <strong>M.Tech. CS&amp;E, IIT Patna</strong>9.70 CGPA · 2025–27
+            <strong>B.Tech. CS&amp;E (Hons. AI &amp; ML), Amity University UP</strong>9.38 CGPA · 2021–2025
+            <strong>Senior Secondary (PCBM), CBSE</strong>94% · 2019
           </dd></div>
           <div className="notebook-row"><dt>Research</dt><dd>
             <strong>Publications</strong>
@@ -315,6 +315,73 @@ function About() {
           </dd></div>
         </dl>
       </div>
+      <CvRequestForm className="cv-request-about" />
+    </section>
+  );
+}
+
+function CvRequestForm({ className }: { className: string }) {
+  const titleId = useId();
+  const emailId = useId();
+  const reasonId = useId();
+  const websiteId = useId();
+  const [status, setStatus] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const request: CvRequestInput = {
+      email: String(formData.get('email') ?? '').trim(),
+      reason: String(formData.get('reason') ?? '').trim(),
+      website: String(formData.get('website') ?? ''),
+    };
+
+    setSubmitting(true);
+    setSent(false);
+    setStatus('Sending your request…');
+    try {
+      const result = await submitCvRequest(request);
+      if (!result.sent) {
+        setStatus('Your request couldn’t be sent. Please try again.');
+        return;
+      }
+      form.reset();
+      setSent(true);
+      setStatus('Thank you — Juhi will send her CV over to you soon!');
+    } catch {
+      setStatus('Your request couldn’t be delivered right now. Please try again shortly.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section className={`cv-request ${className}`} aria-labelledby={titleId}>
+      <h2 id={titleId}>Request Juhi’s CV</h2>
+      <p>Your email is required; a reason for your request is optional.</p>
+      <form className="cv-request-form" onSubmit={onSubmit} aria-label="Request Juhi’s CV">
+        <div className="field">
+          <label htmlFor={emailId}>Your email</label>
+          <input id={emailId} name="email" type="email" required maxLength={254} autoComplete="email" data-testid="input-cv-request-email" />
+        </div>
+        <div className="field">
+          <label htmlFor={reasonId}>Reason <span>(optional)</span></label>
+          <textarea id={reasonId} name="reason" maxLength={2000} data-testid="textarea-cv-request-reason" />
+        </div>
+        <div className="honeypot" aria-hidden="true">
+          <label htmlFor={websiteId}>Website</label>
+          <input id={websiteId} name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        <div className={`cv-request-status ${sent ? 'is-sent' : ''}`} aria-live="polite" role="status" data-testid="status-cv-request">
+          {status}
+        </div>
+        <button type="submit" className="button primary" disabled={submitting} data-testid="button-submit-cv-request">
+          {submitting ? 'Sending request…' : 'Request CV'} <ArrowUpRight size={15} aria-hidden="true" />
+        </button>
+      </form>
     </section>
   );
 }
@@ -530,6 +597,7 @@ function Contact() {
           <Mail size={28} color="var(--accent)" aria-hidden="true" />
           <h2>Good questions welcome.</h2>
           <p>Send a note, a question, or a spellbinding idea. I’ll read it in my inbox.</p>
+          <CvRequestForm className="cv-request-contact" />
         </div>
         <form className="form" onSubmit={onSubmit} aria-label="Contact form">
           <div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" required autoComplete="name" data-testid="input-contact-name" /></div>
@@ -544,6 +612,11 @@ function Contact() {
         </form>
         <a className="direct-email-card" href="mailto:juhidwivedi73@gmail.com" aria-label="Email Juhi directly at juhidwivedi73@gmail.com">
           <img src={owlAsset('hero-banner.svg')} alt="" aria-hidden="true" />
+          <span className="direct-email-compact">
+            <Mail size={20} aria-hidden="true" />
+            <span>Email Juhi directly<small>juhidwivedi73@gmail.com</small></span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </span>
         </a>
       </div>
       <div className="socials" aria-label="More public links" style={{ marginTop: 70 }}>

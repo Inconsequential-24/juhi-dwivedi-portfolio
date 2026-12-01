@@ -30,6 +30,20 @@ export interface ContactMessageResponse {
   sent: boolean;
 }
 
+export interface CvRequestInput {
+  /** @maxLength 254 */
+  email: string;
+  /** @maxLength 2000 */
+  reason?: string;
+  /** @maxLength 200 */
+  website?: string;
+}
+
+export interface CvRequestResponse {
+  sent: boolean;
+}
+
 export interface ApiError {
   error: string;
 }
+

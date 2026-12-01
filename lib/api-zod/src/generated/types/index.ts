@@ -9,4 +9,6 @@
 export * from './apiError';
 export * from './contactMessageInput';
 export * from './contactMessageResponse';
+export * from './cvRequestInput';
+export * from './cvRequestResponse';
 export * from './healthStatus';
