@@ -23,6 +23,7 @@ const routes = [
   { path: '/notes', page: 'page-notes' },
   { path: '/album', page: 'page-album' },
   { path: '/contact', page: 'page-contact' },
+  { path: '/__contrast-check-unknown-route', page: 'page-not-found' },
 ];
 const themes = ['light', 'dark', 'pink'];
 const controlSelector = [
@@ -340,6 +341,28 @@ try {
       await waitForPage(route.page);
       await devtools.evaluate('document.fonts.ready');
       await auditPage(route, theme);
+      if (route.page === 'page-not-found') {
+        const fallback = await devtools.evaluate(`(() => {
+          const page = document.querySelector('[data-testid="page-not-found"]');
+          const homeLink = page?.querySelector('[data-testid="link-not-found-home"]');
+          return {
+            message: page?.querySelector('h2')?.textContent.trim() ?? '',
+            explanation: page?.querySelector('p')?.textContent.trim() ?? '',
+            homeLabel: homeLink?.textContent.trim() ?? '',
+            homePath: homeLink ? new URL(homeLink.href).pathname : '',
+          };
+        })()`);
+        const context = `${route.path} ${theme}`;
+        if (
+          fallback.message !== 'This page wandered off.'
+          || fallback.explanation !== 'There is no notebook entry here yet. The rest of the portfolio is still close by.'
+        ) {
+          reportFailure(context, 'The fallback message or explanation is missing or has changed unexpectedly.');
+        }
+        if (fallback.homeLabel !== 'Back home' || fallback.homePath !== '/') {
+          reportFailure(context, 'The Back home link is missing or does not point to the home page.');
+        }
+      }
 
       if (route.path === '/album') {
         const opened = await devtools.evaluate(`(() => {
