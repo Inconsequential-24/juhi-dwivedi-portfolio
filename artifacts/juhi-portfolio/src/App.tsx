@@ -54,13 +54,13 @@ const languages: { value: Language; label: string }[] = [
 ];
 
 const copy: Record<Language, Record<string, string>> = {
-  en: { home: 'Home', about: 'About', work: 'Work', volunteering: 'Volunteering', notes: 'Notes', album: 'Album', contact: 'Contact', talk: 'Let’s talk', intro: 'Software engineer, researcher, educator, and community-minded builder.', question: 'Have a good question? I’d love to hear it.' },
-  hi: { home: 'होम', about: 'परिचय', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोट्स', album: 'एल्बम', contact: 'संपर्क', talk: 'बात करें', intro: 'सॉफ्टवेयर इंजीनियर, शोधकर्ता, शिक्षिका और समुदाय के लिए काम करने वाली बिल्डर।', question: 'कोई अच्छा सवाल है? मुझे सुनना अच्छा लगेगा।' },
-  bn: { home: 'হোম', about: 'পরিচিতি', work: 'কাজ', volunteering: 'স্বেচ্ছাসেবা', notes: 'নোটস', album: 'অ্যালবাম', contact: 'যোগাযোগ', talk: 'কথা বলি', intro: 'সফটওয়্যার ইঞ্জিনিয়ার, গবেষক, শিক্ষিকা এবং সম্প্রদায়ের জন্য কাজ করা নির্মাতা।', question: 'ভালো কোনো প্রশ্ন আছে? শুনতে আমার ভালো লাগবে।' },
-  kn: { home: 'ಹೋಮ್', about: 'ನನ್ನ ಬಗ್ಗೆ', work: 'ಕೆಲಸ', volunteering: 'ಸ್ವಯಂಸೇವೆ', notes: 'ಟಿಪ್ಪಣಿಗಳು', album: 'ಆಲ್ಬಮ್', contact: 'ಸಂಪರ್ಕ', talk: 'ಮಾತನಾಡೋಣ', intro: 'ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್, ಸಂಶೋಧಕಿ, ಶಿಕ್ಷಕಿ ಮತ್ತು ಸಮುದಾಯಮುಖಿ ಬಿಲ್ಡರ್.', question: 'ಒಳ್ಳೆಯ ಪ್ರಶ್ನೆಯಿದೆಯೇ? ಕೇಳಲು ನನಗೆ ಇಷ್ಟ.' },
-  ta: { home: 'முகப்பு', about: 'என்னைப் பற்றி', work: 'பணி', volunteering: 'தன்னார்வம்', notes: 'குறிப்புகள்', album: 'ஆல்பம்', contact: 'தொடர்பு', talk: 'பேசலாம்', intro: 'மென்பொருள் பொறியாளர், ஆராய்ச்சியாளர், கல்வியாளர் மற்றும் சமூகத்தை நினைக்கும் உருவாக்குநர்.', question: 'நல்ல கேள்வி உள்ளதா? கேட்க எனக்கு மகிழ்ச்சி.' },
-  te: { home: 'హోమ్', about: 'నా గురించి', work: 'పని', volunteering: 'స్వచ్ఛంద సేవ', notes: 'నోట్స్', album: 'ఆల్బమ్', contact: 'సంప్రదింపు', talk: 'మాట్లాడుదాం', intro: 'సాఫ్ట్‌వేర్ ఇంజనీర్, పరిశోధకురాలు, విద్యావేత్త మరియు సమాజాన్ని పట్టించుకునే బిల్డర్.', question: 'మంచి ప్రశ్న ఉందా? వినడానికి నాకు ఇష్టం.' },
-  mr: { home: 'मुख्यपृष्ठ', about: 'माझ्याबद्दल', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोंदी', album: 'अल्बम', contact: 'संपर्क', talk: 'बोलूया', intro: 'सॉफ्टवेअर अभियंता, संशोधक, शिक्षिका आणि समुदायाची काळजी घेणारी बिल्डर.', question: 'छान प्रश्न आहे का? ऐकायला मला आवडेल.' },
+  en: { home: 'Home', about: 'About', work: 'Work', volunteering: 'Volunteering', notes: 'Notes', album: 'Album', contact: 'Contact', talk: 'Let’s talk', intro: 'Software engineer, researcher, educator, and community-minded builder.' },
+  hi: { home: 'होम', about: 'परिचय', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोट्स', album: 'एल्बम', contact: 'संपर्क', talk: 'बात करें', intro: 'सॉफ्टवेयर इंजीनियर, शोधकर्ता, शिक्षिका और समुदाय के लिए काम करने वाली बिल्डर।' },
+  bn: { home: 'হোম', about: 'পরিচিতি', work: 'কাজ', volunteering: 'স্বেচ্ছাসেবা', notes: 'নোটস', album: 'অ্যালবাম', contact: 'যোগাযোগ', talk: 'কথা বলি', intro: 'সফটওয়্যার ইঞ্জিনিয়ার, গবেষক, শিক্ষিকা এবং সম্প্রদায়ের জন্য কাজ করা নির্মাতা।' },
+  kn: { home: 'ಹೋಮ್', about: 'ನನ್ನ ಬಗ್ಗೆ', work: 'ಕೆಲಸ', volunteering: 'ಸ್ವಯಂಸೇವೆ', notes: 'ಟಿಪ್ಪಣಿಗಳು', album: 'ಆಲ್ಬಮ್', contact: 'ಸಂಪರ್ಕ', talk: 'ಮಾತನಾಡೋಣ', intro: 'ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್, ಸಂಶೋಧಕಿ, ಶಿಕ್ಷಕಿ ಮತ್ತು ಸಮುದಾಯಮುಖಿ ಬಿಲ್ಡರ್.' },
+  ta: { home: 'முகப்பு', about: 'என்னைப் பற்றி', work: 'பணி', volunteering: 'தன்னார்வம்', notes: 'குறிப்புகள்', album: 'ஆல்பம்', contact: 'தொடர்பு', talk: 'பேசலாம்', intro: 'மென்பொருள் பொறியாளர், ஆராய்ச்சியாளர், கல்வியாளர் மற்றும் சமூகத்தை நினைக்கும் உருவாக்குநர்.' },
+  te: { home: 'హోమ్', about: 'నా గురించి', work: 'పని', volunteering: 'స్వచ్ఛంద సేవ', notes: 'నోట్స్', album: 'ఆల్బమ్', contact: 'సంప్రదింపు', talk: 'మాట్లాడుదాం', intro: 'సాఫ్ట్‌వేర్ ఇంజనీర్, పరిశోధకురాలు, విద్యావేత్త మరియు సమాజాన్ని పట్టించుకునే బిల్డర్.' },
+  mr: { home: 'मुख्यपृष्ठ', about: 'माझ्याबद्दल', work: 'काम', volunteering: 'स्वयंसेवा', notes: 'नोंदी', album: 'अल्बम', contact: 'संपर्क', talk: 'बोलूया', intro: 'सॉफ्टवेअर अभियंता, संशोधक, शिक्षिका आणि समुदायाची काळजी घेणारी बिल्डर.' },
 };
 
 const navItems = [
@@ -208,6 +208,7 @@ function Mascot() {
       </div>
       <img className="hero-owl-badge" src={owlAsset('owl-mail-mascot.svg')} alt="" aria-hidden="true" />
       <img className="hero-flight" src={owlAsset('owl-flying.svg')} alt="" aria-hidden="true" />
+      <span className="hero-owl-note hero-owl-note-top" aria-hidden="true">Curiosity<br />at work</span>
       <span className="hero-owl-note" aria-hidden="true">Good ideas<br />are en route</span>
     </div>
   );
@@ -226,10 +227,6 @@ function Home() {
           <button type="button" className="button primary" onClick={() => setLocation('/work')} data-testid="button-home-work">See the work <ArrowUpRight size={16} /></button>
           <button type="button" className="button secondary" onClick={() => setLocation('/about')} data-testid="button-home-about">A little about me</button>
         </div>
-        <Link href="/contact" className="hero-question-note" data-testid="link-home-question">
-          <span className="hero-question-mark" aria-hidden="true">?</span>
-          <span>{t('question')}</span>
-        </Link>
         <div className="socials" aria-label="Public profiles">
           {socialLinks.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" data-testid={`link-social-${item.label.toLowerCase().replace(' ', '-')}`}>{item.label} <ExternalLink size={12} aria-hidden="true" /></a>)}
         </div>

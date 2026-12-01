@@ -88,12 +88,8 @@ function getLinkColor(theme) {
   return themeColor ?? defaultColor;
 }
 
-if (
-  !app.includes('data-testid="link-home-question"') ||
-  !app.includes('className="hero-question-note"') ||
-  !app.includes('href="/contact"')
-) {
-  fail('The homepage question invitation must remain a working contact link');
+if (app.includes('hero-question-note') || styles.includes('.hero-question-note')) {
+  fail('The removed homepage question invitation should not return');
 }
 if (
   !app.includes('socialLinks.map') ||
@@ -101,13 +97,6 @@ if (
   !app.includes('href={item.href}')
 ) {
   fail('Homepage profile links must remain rendered anchors with destinations');
-}
-
-const invitationRule = rules.find((rule) =>
-  rule.selectors.some((selector) => selector === '.site-shell .hero-question-note'),
-);
-if (invitationRule?.declarations.color !== 'var(--muted)') {
-  fail('The question invitation should use the theme-aware muted text color');
 }
 
 const anchorFocusRule = rules.find(
@@ -124,7 +113,6 @@ if (!anchorFocusRule) {
 for (const rule of rules) {
   const affectsHeroLinks = rule.selectors.some(
     (selector) =>
-      selector.includes('.hero-question-note') ||
       selector.includes('.socials a') ||
       selector.endsWith('.socials'),
   );
@@ -150,13 +138,9 @@ for (const theme of ['light', 'dark', 'pink']) {
     continue;
   }
 
-  const invitationContrast = contrastRatio(resolveHex('var(--muted)', tokens), tokens.bg);
   const profileContrast = contrastRatio(resolveHex(socialColor, tokens), tokens.bg);
   const focusContrast = contrastRatio(tokens.focus, tokens.bg);
 
-  if (invitationContrast < 4.5) {
-    fail(`${theme} question invitation contrast is ${invitationContrast.toFixed(2)}:1; needs 4.5:1`);
-  }
   if (profileContrast < 4.5) {
     fail(`${theme} profile-link contrast is ${profileContrast.toFixed(2)}:1; needs 4.5:1`);
   }
@@ -165,11 +149,11 @@ for (const theme of ['light', 'dark', 'pink']) {
   }
 
   console.log(
-    `OK ${theme}: invitation ${invitationContrast.toFixed(2)}:1, profiles ${profileContrast.toFixed(2)}:1, focus ${focusContrast.toFixed(2)}:1`,
+    `OK ${theme}: profiles ${profileContrast.toFixed(2)}:1, focus ${focusContrast.toFixed(2)}:1`,
   );
 }
 
 if (process.exitCode) {
   process.exit(1);
 }
-console.log('Hero links are readable, keyboard focus is visible, and no hiding styles were found.');
+console.log('Hero profile links are readable, keyboard focus is visible, and no hiding styles were found.');
