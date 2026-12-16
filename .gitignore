@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Local source archive, too large for GitHub
+zipFile.zip
