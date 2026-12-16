@@ -13,7 +13,8 @@ import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter
 type ContactMessageInput = { name: string; email: string; message: string; website?: string };
 type CvRequestInput = { email: string; reason?: string; website?: string };
 
-const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+// Formspree form IDs are public (they appear in the form endpoint), so a default is safe to commit.
+const FORMSPREE_ID = (import.meta.env.VITE_FORMSPREE_ID as string | undefined) || 'xgayzzbl';
 
 async function postToFormspree(subject: string, fields: Record<string, string | undefined>): Promise<{ sent: boolean }> {
   if (fields.website) return { sent: true }; // honeypot filled: pretend success, send nothing
@@ -96,7 +97,7 @@ function usePreferenceState(): Preferences {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem('juhi-theme') as Theme | null;
     if (saved) return saved;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
   });
   const [readable, setReadable] = useState(() => localStorage.getItem('juhi-readable') === 'true');
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('juhi-language') as Language) || 'en');
