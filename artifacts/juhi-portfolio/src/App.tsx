@@ -10,7 +10,25 @@ import {
   Sun,
 } from 'lucide-react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import { submitContactMessage, submitCvRequest, type ContactMessageInput, type CvRequestInput } from '@workspace/api-client-react';
+type ContactMessageInput = { name: string; email: string; message: string; website?: string };
+type CvRequestInput = { email: string; reason?: string; website?: string };
+
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+
+async function postToFormspree(subject: string, fields: Record<string, string | undefined>): Promise<{ sent: boolean }> {
+  if (fields.website) return { sent: true }; // honeypot filled: pretend success, send nothing
+  if (!FORMSPREE_ID) throw new Error('VITE_FORMSPREE_ID is not set');
+  const { website: _website, ...data } = fields;
+  const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _subject: subject, ...data }),
+  });
+  return { sent: response.ok };
+}
+
+const submitContactMessage = (m: ContactMessageInput) => postToFormspree('Portfolio contact message', { ...m });
+const submitCvRequest = (r: CvRequestInput) => postToFormspree('Portfolio CV request', { ...r });
 import NotFound from '@/pages/not-found';
 import girlUrl from '@/assets/girl.webp';
 import portfolioLinks from '@/data/work-links.json';

@@ -1,0 +1,16 @@
+[build]
+  base = "/"
+  command = "pnpm install --frozen-lockfile && pnpm --filter @workspace/juhi-portfolio build"
+  publish = "artifacts/juhi-portfolio/dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Required by vite.config.ts even for a production build
+  PORT = "3000"
+  BASE_PATH = "/"
+
+# Single-page app: serve index.html for client-side routes (/about, /contact, ...)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
